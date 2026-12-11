@@ -1,0 +1,833 @@
+{
+  "runDate": "2026-12-11T12:24:42.224Z",
+  "model": "gemini-3.5-flash-lite",
+  "commit": "4a27d5d",
+  "summary": {
+    "cases": 5,
+    "failedCases": 1,
+    "calls": 5,
+    "evidenceTotal": 26,
+    "evidenceBad": 0,
+    "rejected": 0,
+    "possibleMisses": 0,
+    "possibleQualifierErrors": 2,
+    "possibleChecklistLeaks": 0
+  },
+  "results": [
+    {
+      "id": "S-D1",
+      "attempts": [
+        {
+          "ms": 4827,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Build a website for a small yoga studio",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D1",
+                  "quote": "i run a small yoga studio and need a nice website soon"
+                }
+              ],
+              "id": "finding-edabf42d-6ec3-44c4-9ec6-4028d27e4f60",
+              "evidence": [
+                {
+                  "sourceId": "S-D1",
+                  "quote": "i run a small yoga studio and need a nice website soon",
+                  "start": 5,
+                  "end": 59
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "design",
+              "decisionKey": "design.direction",
+              "category": "constraint",
+              "status": "unclear",
+              "qualifier": "unknown",
+              "description": "Nice visual style",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D1",
+                  "quote": "need a nice website soon"
+                }
+              ],
+              "id": "finding-a6b6443e-05b6-4366-bce0-f9d9bd690252",
+              "evidence": [
+                {
+                  "sourceId": "S-D1",
+                  "quote": "need a nice website soon",
+                  "start": 35,
+                  "end": 59
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "timeline",
+              "decisionKey": "timeline.launchDate",
+              "category": "date",
+              "status": "unclear",
+              "qualifier": "unknown",
+              "description": "Launch soon",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D1",
+                  "quote": "need a nice website soon"
+                }
+              ],
+              "id": "finding-1c35be61-85c3-43d6-9533-733e24d5a09e",
+              "evidence": [
+                {
+                  "sourceId": "S-D1",
+                  "quote": "need a nice website soon",
+                  "start": 35,
+                  "end": 59
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.list",
+              "entityKey": "class-timings",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "See class timings",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D1",
+                  "quote": "people should be able to see class timings"
+                }
+              ],
+              "id": "finding-696c1b7e-9de3-4d3a-97a1-0d13ef9379de",
+              "evidence": [
+                {
+                  "sourceId": "S-D1",
+                  "quote": "people should be able to see class timings",
+                  "start": 61,
+                  "end": 103
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "design",
+              "decisionKey": "design.direction",
+              "category": "constraint",
+              "status": "unclear",
+              "qualifier": "unknown",
+              "description": "Clean design direction",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D1",
+                  "quote": "keep it clean"
+                }
+              ],
+              "id": "finding-c8e6bed0-0cec-4833-bcb7-676b4f701b33",
+              "evidence": [
+                {
+                  "sourceId": "S-D1",
+                  "quote": "keep it clean",
+                  "start": 105,
+                  "end": 118
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "budget",
+              "decisionKey": "budget.amount",
+              "category": "constraint",
+              "status": "unclear",
+              "qualifier": "unknown",
+              "description": "Nothing too expensive budget requirement",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D1",
+                  "quote": "nothing too expensive"
+                }
+              ],
+              "id": "finding-cc5a6c5a-2431-4c21-9739-9ac6dbe98d95",
+              "evidence": [
+                {
+                  "sourceId": "S-D1",
+                  "quote": "nothing too expensive",
+                  "start": 120,
+                  "end": 141
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 6,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [
+          "Clean design",
+          "Budget limit"
+        ],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Build a website for a small yoga studio",
+          "See class timings"
+        ]
+      }
+    },
+    {
+      "id": "S-D2",
+      "attempts": [
+        {
+          "ms": 2695,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Build a website for a tutoring centre",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "we need a website for our tutoring centre"
+                }
+              ],
+              "id": "finding-6aa212d0-2454-4dbb-9cdb-4c4713215bb2",
+              "evidence": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "we need a website for our tutoring centre",
+                  "start": 4,
+                  "end": 45
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "pages",
+              "decisionKey": "pages.list",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Website includes four pages: Home, Courses, Teachers and Contact",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "four pages: Home, Courses, Teachers and Contact"
+                }
+              ],
+              "id": "finding-f3a645f4-b02d-46f0-80cd-09a47a81c9b6",
+              "evidence": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "four pages: Home, Courses, Teachers and Contact",
+                  "start": 51,
+                  "end": 98
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.list",
+              "entityKey": "enquiry-form",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "The Contact page needs an enquiry form that emails us",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "The Contact page needs an enquiry form that emails us"
+                }
+              ],
+              "id": "finding-9d16742a-056b-460c-890b-3007a97b58bd",
+              "evidence": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "The Contact page needs an enquiry form that emails us",
+                  "start": 100,
+                  "end": 153
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "content",
+              "decisionKey": "content.provider",
+              "category": "responsibility",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "The client will write all the text",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "We will write all the text"
+                }
+              ],
+              "id": "finding-ed72cfa4-6d09-49bf-bc0f-aabd89ee2962",
+              "evidence": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "We will write all the text",
+                  "start": 155,
+                  "end": 181
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "content",
+              "decisionKey": "content.date",
+              "category": "date",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Written content will be sent by 5 January 2027",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "send it by 5 January 2027"
+                }
+              ],
+              "id": "finding-31a14ce1-3706-4d01-8fd9-ad10d7b52d00",
+              "evidence": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "send it by 5 January 2027",
+                  "start": 186,
+                  "end": 211
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "timeline",
+              "decisionKey": "timeline.launchDate",
+              "category": "date",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Launch by 15 January 2027",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "Please launch by 15 January 2027"
+                }
+              ],
+              "id": "finding-775d3b2f-faf2-4984-8142-d4b532e6417d",
+              "evidence": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "Please launch by 15 January 2027",
+                  "start": 213,
+                  "end": 245
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "budget",
+              "decisionKey": "budget.amount",
+              "category": "constraint",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Budget amount is 25,000",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "Budget is INR 25,000"
+                }
+              ],
+              "id": "finding-f28e7a97-af4a-4acb-b3df-30b7ea4d6d60",
+              "evidence": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "Budget is INR 25,000",
+                  "start": 247,
+                  "end": 267
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "budget",
+              "decisionKey": "budget.currency",
+              "category": "constraint",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Budget currency is INR",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "Budget is INR 25,000"
+                }
+              ],
+              "id": "finding-f2320580-88b4-4bbc-8854-bee9b8902f52",
+              "evidence": [
+                {
+                  "sourceId": "S-D2",
+                  "quote": "Budget is INR 25,000",
+                  "start": 247,
+                  "end": 267
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 8,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Build a website for a tutoring centre",
+          "Website includes four pages: Home, Courses, Teachers and Contact",
+          "The Contact page needs an enquiry form that emails us",
+          "The client will write all the text",
+          "Written content will be sent by 5 January 2027",
+          "Launch by 15 January 2027",
+          "Budget amount is 25,000",
+          "Budget currency is INR"
+        ]
+      }
+    },
+    {
+      "id": "S-D3",
+      "attempts": [
+        {
+          "ms": 2248,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Create a website for a pet grooming shop",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D3",
+                  "quote": "We want a website for our pet grooming shop"
+                }
+              ],
+              "id": "finding-6581c6b8-9193-4682-b2d6-9099ddfa7291",
+              "evidence": [
+                {
+                  "sourceId": "S-D3",
+                  "quote": "We want a website for our pet grooming shop",
+                  "start": 0,
+                  "end": 43
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "appointment-request",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Allow customers to request an appointment",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D3",
+                  "quote": "where customers can request an appointment"
+                }
+              ],
+              "id": "finding-07506559-3f74-4a19-b250-a1146ef082d9",
+              "evidence": [
+                {
+                  "sourceId": "S-D3",
+                  "quote": "where customers can request an appointment",
+                  "start": 44,
+                  "end": 86
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "online-payments",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "excluded",
+              "description": "No online payments",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D3",
+                  "quote": "No online payments."
+                }
+              ],
+              "id": "finding-64639043-8c31-46cb-b739-493d2b9ff62a",
+              "evidence": [
+                {
+                  "sourceId": "S-D3",
+                  "quote": "No online payments.",
+                  "start": 88,
+                  "end": 107
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "photo-gallery",
+              "category": "feature",
+              "status": "unclear",
+              "qualifier": "optional",
+              "description": "Maybe a photo gallery later",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D3",
+                  "quote": "Maybe a photo gallery later."
+                }
+              ],
+              "id": "finding-3bf2f372-600c-491d-bb7d-2136238cfa2c",
+              "evidence": [
+                {
+                  "sourceId": "S-D3",
+                  "quote": "Maybe a photo gallery later.",
+                  "start": 108,
+                  "end": 136
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "whatsapp-chat",
+              "category": "feature",
+              "status": "unclear",
+              "qualifier": "conditional",
+              "description": "Add WhatsApp chat only if it does not cost extra",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D3",
+                  "quote": "Add WhatsApp chat only if it doesn't cost extra."
+                }
+              ],
+              "id": "finding-5a9951a0-c9db-4389-a3a8-02548c23ce6c",
+              "evidence": [
+                {
+                  "sourceId": "S-D3",
+                  "quote": "Add WhatsApp chat only if it doesn't cost extra.",
+                  "start": 137,
+                  "end": 185
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 5,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Create a website for a pet grooming shop",
+          "Allow customers to request an appointment",
+          "No online payments"
+        ]
+      }
+    },
+    {
+      "id": "S-D4",
+      "attempts": [
+        {
+          "ms": 877,
+          "ok": false,
+          "code": "ai_failed"
+        }
+      ],
+      "response": {
+        "ok": false,
+        "code": "ai_failed",
+        "message": "Analysis could not be completed. Please check the server configuration or try again."
+      }
+    },
+    {
+      "id": "S-D5",
+      "attempts": [
+        {
+          "ms": 3481,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Website for sweet shop",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D5",
+                  "quote": "humein apni sweet shop ke liye website chahiye"
+                }
+              ],
+              "id": "finding-777c11fb-3df2-4220-8c70-e76e035d8db8",
+              "evidence": [
+                {
+                  "sourceId": "S-D5",
+                  "quote": "humein apni sweet shop ke liye website chahiye",
+                  "start": 7,
+                  "end": 53
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.list",
+              "entityKey": "menu",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Menu display",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D5",
+                  "quote": "jisme menu dikhe"
+                }
+              ],
+              "id": "finding-685b5a73-d4f1-470e-beca-2832162c120a",
+              "evidence": [
+                {
+                  "sourceId": "S-D5",
+                  "quote": "jisme menu dikhe",
+                  "start": 54,
+                  "end": 70
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "media",
+              "decisionKey": "media.provider",
+              "category": "responsibility",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Photos provided by client",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D5",
+                  "quote": "Photos hum bhej denge"
+                }
+              ],
+              "id": "finding-b527a972-b68a-4aa2-99bb-61d154a06ff6",
+              "evidence": [
+                {
+                  "sourceId": "S-D5",
+                  "quote": "Photos hum bhej denge",
+                  "start": 72,
+                  "end": 93
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "content",
+              "decisionKey": "content.provider",
+              "category": "responsibility",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Text to be written by provider",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D5",
+                  "quote": "text aap likh dena"
+                }
+              ],
+              "id": "finding-2ae6ae80-7210-4693-9d3b-a80cee0ebae5",
+              "evidence": [
+                {
+                  "sourceId": "S-D5",
+                  "quote": "text aap likh dena",
+                  "start": 99,
+                  "end": 117
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "online-payment",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "excluded",
+              "description": "No online payment",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D5",
+                  "quote": "Online payment nahi chahiye"
+                }
+              ],
+              "id": "finding-8c105661-dd68-420d-9abe-38c2cd0dab20",
+              "evidence": [
+                {
+                  "sourceId": "S-D5",
+                  "quote": "Online payment nahi chahiye",
+                  "start": 119,
+                  "end": 146
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "timeline",
+              "decisionKey": "timeline.launchDate",
+              "category": "date",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Before Diwali",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D5",
+                  "quote": "Diwali se pehle bana do"
+                }
+              ],
+              "id": "finding-ba5e6981-374d-40cd-9b66-f5d80c202e20",
+              "evidence": [
+                {
+                  "sourceId": "S-D5",
+                  "quote": "Diwali se pehle bana do",
+                  "start": 148,
+                  "end": 171
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "design",
+              "decisionKey": "design.direction",
+              "category": "constraint",
+              "status": "unclear",
+              "qualifier": "requested",
+              "description": "Slightly premium design",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D5",
+                  "quote": "design thoda premium ho"
+                }
+              ],
+              "id": "finding-a527bd45-ba6e-4972-820b-66c3880a6405",
+              "evidence": [
+                {
+                  "sourceId": "S-D5",
+                  "quote": "design thoda premium ho",
+                  "start": 173,
+                  "end": 196
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 7,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Website for sweet shop",
+          "Menu display",
+          "Photos provided by client",
+          "Text to be written by provider",
+          "No online payment",
+          "Before Diwali"
+        ]
+      }
+    }
+  ]
+}
