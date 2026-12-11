@@ -5,6 +5,8 @@ import BriefWorkspace from "../components/BriefWorkspace";
 import { analyse } from "../lib/api";
 import { LIMITS, type Source } from "../lib/contract";
 import { initialState, reducer } from "../lib/state";
+import { deriveDecisions } from "../lib/analysis/deriveDecisions";
+import DecisionPanel from "../components/DecisionPanel";
 
 const panel = "rounded-xl border border-neutral-500/40 p-5";
 const button =
@@ -185,13 +187,21 @@ export default function Home() {
               )}
             </section>
           </div>
-
+                    <div className={panel}>
+            <DecisionPanel
+              key={state.sources[0].id}
+              decisions={deriveDecisions(state)}
+            />
+          </div>
           <div className={panel}>
             <BriefWorkspace
               key={state.sources[0].id}
               state={state}
               dispatch={dispatch}
-              derived={{ openDecisions: [], conflicts: [] }}
+              derived={{
+  openDecisions: deriveDecisions(state),
+  conflicts: [],
+}}
             />
           </div>
         </fieldset>
