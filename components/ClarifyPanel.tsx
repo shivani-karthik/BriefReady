@@ -9,15 +9,15 @@ import type { PanelProps } from "./types";
 const button = "rounded border border-neutral-500 px-3 py-1 text-sm disabled:opacity-50";
 
 const TYPE_TEXT: Record<Proposal["type"], string> = {
-  fills_missing: "Fills a gap",
-  resolves_unclear: "Resolves something unclear",
-  adds: "Adds a statement",
-  conflicts: "Conflicts with what you have",
+    fills_missing: "Fills a gap",
+    resolves_unclear: "Resolves something unclear",
+    adds: "Adds a statement",
+    conflicts: "Possible conflict - check both",
 };
 
 type Props = Omit<PanelProps, "derived"> & {
-  questions: Question[];
-  analyse: (request: AnalyseRequest) => Promise<AnalyseResponse>;
+    questions: Question[];
+    analyse: (request: AnalyseRequest) => Promise<AnalyseResponse>;
 };
 
 export default function ClarifyPanel({ state, dispatch, questions, analyse }: Props) {
@@ -31,7 +31,7 @@ export default function ClarifyPanel({ state, dispatch, questions, analyse }: Pr
     if (state.proposals.length && !window.confirm("Replace the suggestions you have not decided on?")) return;
     setBusy(true);
     setMessage("");
-    const source: Source = { id: `reply-${Date.now()}`, kind: "reply", text };
+    const source: Source = { id: crypto.randomUUID(), kind: "reply", text };
     const asked = questions.filter((q) => picked.includes(q.id));
     try {
       const response = await analyse({
