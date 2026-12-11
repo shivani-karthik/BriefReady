@@ -1,0 +1,77 @@
+// One shared state for all panels (handbook page 4). Screens ask before discarding work.
+import type { AnalysisResult, Edit, Finding, Proposal, Question, Source } from "./contract";
+
+export type State = {
+  sources: Source[];
+  mode: AnalysisResult["mode"] | null;
+  findings: Finding[];
+  hiddenIds: string[];
+  dismissedDecisionKeys: string[];
+  rejected: AnalysisResult["rejected"];
+  edits: Edit[];
+  orphanedEdits: Edit[]; // shown as "Saved user notes"
+  proposals: Proposal[];
+  questionsSent: Question[];
+};
+
+export const initialState: State = {
+  sources: [], mode: null, findings: [], hiddenIds: [], dismissedDecisionKeys: [],
+  rejected: [], edits: [], orphanedEdits: [], proposals: [], questionsSent: [],
+};
+
+export type Action =
+  | { type: "analysed"; source: Source; result: AnalysisResult }
+  | { type: "toggleFinding"; id: string }
+  | { type: "toggleDecision"; id: string }
+  | { type: "editLine"; edit: Edit }
+  | { type: "replyAnalysed"; source: Source; proposals: Proposal[]; questions: Question[]; rejected: AnalysisResult["rejected"] }
+  | { type: "decide"; proposalId: string; accept: boolean; replaceIds: string[] }
+  | { type: "reset" };
+
+// Keeps the same question about two features separate, e.g. "features.behaviour:blog".
+export const decisionId = (key: string, entityKey?: string) => (entityKey ? `${key}:${entityKey}` : key);
+
+export const activeFindings = (state: State) => state.findings.filter((f) => !state.hiddenIds.includes(f.id));
+
+const toggle = (list: string[], item: string) =>
+  list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
+
+export function reducer(state: State, action: Action): State {
+  switch (action.type) {
+    case "analysed":
+      return { ...initialState, sources: [action.source], mode: action.result.mode, findings: action.result.findings, rejected: action.result.rejected };
+    case "toggleFinding":
+      return { ...state, hiddenIds: toggle(state.hiddenIds, action.id) };
+    case "toggleDecision":
+      return { ...state, dismissedDecisionKeys: toggle(state.dismissedDecisionKeys, action.id) };
+    case "editLine":
+      return { ...state, edits: [...state.edits.filter((e) => e.lineKey !== action.edit.lineKey), action.edit] };
+    case "replyAnalysed":
+      return {
+        ...state,
+        sources: [...state.sources, action.source],
+        proposals: action.proposals,
+        questionsSent: action.questions,
+        rejected: [...state.rejected, ...action.rejected],
+      };
+    case "decide": {
+      const proposal = state.proposals.find((p) => p.id === action.proposalId);
+      if (!proposal) return state;
+      const proposals = state.proposals.filter((p) => p.id !== proposal.id);
+      if (!action.accept) return { ...state, proposals };
+      const activeIds = activeFindings(state).map((f) => f.id);
+      const replaced = action.replaceIds.filter((id) => activeIds.includes(id));
+      const orphaned = state.edits.filter((e) => e.findingIds.some((id) => replaced.includes(id)));
+      return {
+        ...state,
+        proposals,
+        findings: [...state.findings, proposal.finding],
+        hiddenIds: [...state.hiddenIds, ...replaced],
+        edits: state.edits.filter((e) => !orphaned.includes(e)),
+        orphanedEdits: [...state.orphanedEdits, ...orphaned],
+      };
+    }
+    case "reset":
+      return initialState;
+  }
+}
