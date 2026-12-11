@@ -1,0 +1,159 @@
+import {
+  AnalyseRequestSchema,
+  LIMITS,
+  type AnalyseResponse,
+} from "../../../lib/contract";
+import { analyseInitialRequest } from "../../../lib/analysis/gemini";
+
+export const runtime = "nodejs";
+
+function respond(body: AnalyseResponse, status = 200) {
+  return Response.json(body, {
+    status,
+    headers: { "Cache-Control": "no-store" },
+  });
+}
+
+// Limit the incoming body while reading it.
+async function readBody(request: Request): Promise<string> {
+  if (!request.body) return "";
+
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let bytes = 0;
+  let text = "";
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      bytes += value.byteLength;
+
+      if (bytes > LIMITS.requestBytes) {
+        await reader.cancel();
+        throw new RangeError("Request too large");
+      }
+
+      text += decoder.decode(value, { stream: true });
+    }
+
+    return text + decoder.decode();
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+export async function POST(request: Request) {
+  let input: unknown;
+
+  try {
+    input = JSON.parse(await readBody(request));
+  } catch (error) {
+    if (error instanceof RangeError) {
+      return respond(
+        {
+          ok: false,
+          code: "context_too_large",
+          message: "This request is too large. Please shorten it.",
+        },
+        413,
+      );
+    }
+
+    return respond(
+      {
+        ok: false,
+        code: "bad_input",
+        message: "The request must contain valid JSON.",
+      },
+      400,
+    );
+  }
+
+  const parsed = AnalyseRequestSchema.safeParse(input);
+
+  if (!parsed.success) {
+    return respond(
+      {
+        ok: false,
+        code: "bad_input",
+        message: "Please check the request format and text length.",
+      },
+      400,
+    );
+  }
+
+  const data = parsed.data;
+
+  // Initial requests only until reply handling is implemented.
+  if (
+    data.source.kind !== "request" ||
+    data.context.sources.length > 0 ||
+    data.context.activeFindings.length > 0 ||
+    data.context.questions.length > 0 ||
+    data.answeredQuestionIds.length > 0
+  ) {
+    return respond(
+      {
+        ok: false,
+        code: "bad_input",
+        message: "This endpoint currently accepts initial requests only.",
+      },
+      400,
+    );
+  }
+
+  try {
+    const result = await analyseInitialRequest(data.source);
+    return respond({ ok: true, result });
+  } catch (error) {
+    // Log only a numeric status, never the API key or client text.
+    const status =
+      typeof error === "object" &&
+      error !== null &&
+      "status" in error &&
+      typeof error.status === "number"
+        ? error.status
+        : undefined;
+
+        if (process.env.NODE_ENV === "development") {
+      let details =
+        error instanceof Error ? error.message : "Unknown error";
+
+      const apiKey = process.env.GEMINI_API_KEY;
+      if (apiKey) {
+        details = details.split(apiKey).join("[REDACTED]");
+      }
+
+      details = details.replace(/AIza[\w-]+/g, "[REDACTED]");
+
+      console.error("Analysis failed", {
+        model: process.env.GEMINI_MODEL,
+        status: status ?? "unavailable",
+        details: details.slice(0, 2000),
+      });
+    }
+
+    if (status === 429) {
+      return respond(
+        {
+          ok: false,
+          code: "rate_limited",
+          message: "The AI service limit was reached. Please try later.",
+        },
+        429,
+      );
+    }
+
+    return respond(
+      {
+        ok: false,
+        code: "ai_failed",
+        message:
+          "Analysis could not be completed. Please check the server configuration or try again.",
+      },
+      502,
+    );
+  }
+}
