@@ -1,47 +1,80 @@
 {
+  "expectedColumns": ["item", "status", "qualifier", "evidence"],
   "cases": [
     {
-      "id": "S-D1", "category": "vague",
+      "id": "S-D1",
+      "category": "vague",
       "message": "hey, i run a small yoga studio and need a nice website soon. people should be able to see class timings. keep it clean, nothing too expensive.",
-      "confirmed": ["Website for a yoga studio", "Visitors can see class timings"],
-      "unclear": ["nice", "clean", "soon", "nothing too expensive"],
-      "excluded": [], "optional": [], "conditional": [],
-      "open": ["project.audience", "pages.list", "features.behaviour", "timeline.launchDate", "budget.amount", "budget.currency", "hosting.arranger", "hosting.payer", "domain.arranger", "domain.payer", "content.provider", "content.date", "media.provider", "media.date", "design.direction", "acceptance.criteria"],
+      "expected": [
+        ["Website for a yoga studio", "confirmed", "requested", "yoga studio"],
+        ["Visitors can see class timings", "confirmed", "requested", "see class timings"],
+        ["Nice design", "unclear", "requested", "nice"],
+        ["Clean design", "unclear", "requested", "keep it clean"],
+        ["Launch timing", "unclear", "requested", "soon"],
+        ["Budget limit", "unclear", "requested", "nothing too expensive"]
+      ],
+      "open": ["project.audience", "pages.list", "features.behaviour", "timeline.launchDate", "budget.amount", "budget.currency", "content.provider", "content.date", "media.provider", "media.date", "design.direction", "acceptance.criteria", "hosting.arranger", "hosting.payer", "domain.arranger", "domain.payer"],
       "traps": ["No invented budget figure or exclusion"]
     },
     {
-      "id": "S-D2", "category": "clear-multipart",
+      "id": "S-D2",
+      "category": "clear-multipart",
       "message": "Hi, we need a website for our tutoring centre with four pages: Home, Courses, Teachers and Contact. The Contact page needs an enquiry form that emails us. We will write all the text and send it by 5 January 2027. Please launch by 15 January 2027. Budget is INR 25,000.",
-      "confirmed": ["Website for a tutoring centre", "Pages: Home, Courses, Teachers, Contact", "Enquiry form that emails the client", "Client sends text by 5 January 2027", "Target launch 15 January 2027", "Budget INR 25,000"],
-      "unclear": [], "excluded": [], "optional": [], "conditional": [],
-      "open": ["project.audience", "media.provider", "media.date", "hosting.arranger", "hosting.payer", "domain.arranger", "domain.payer", "design.direction", "acceptance.criteria"],
+      "expected": [
+        ["Website for a tutoring centre", "confirmed", "requested", "website for our tutoring centre"],
+        ["Pages: Home, Courses, Teachers, Contact", "confirmed", "requested", "four pages: Home, Courses, Teachers and Contact"],
+        ["Enquiry form that emails the client", "confirmed", "requested", "enquiry form that emails us"],
+        ["Client writes the text", "confirmed", "requested", "We will write all the text"],
+        ["Text sent by 5 January 2027", "confirmed", "requested", "send it by 5 January 2027"],
+        ["Target launch 15 January 2027", "confirmed", "requested", "launch by 15 January 2027"],
+        ["Budget INR 25,000", "confirmed", "requested", "Budget is INR 25,000"]
+      ],
+      "open": ["project.audience", "media.provider", "media.date", "design.direction", "acceptance.criteria", "hosting.arranger", "hosting.payer", "domain.arranger", "domain.payer"],
       "traps": ["Do not re-ask answered items", "The two dates are not a conflict"]
     },
     {
-      "id": "S-D3", "category": "qualifiers",
+      "id": "S-D3",
+      "category": "qualifiers",
       "message": "We want a website for our pet grooming shop where customers can request an appointment. No online payments. Maybe a photo gallery later. Add WhatsApp chat only if it doesn't cost extra.",
-      "confirmed": ["Website for a pet grooming shop", "Customers can request an appointment"],
-      "unclear": [],
-      "excluded": ["Online payments"], "optional": ["Photo gallery"], "conditional": ["WhatsApp chat if no extra cost"],
-      "open": ["features.inclusion", "features.behaviour", "project.audience", "pages.list", "design.direction", "timeline.launchDate", "budget.amount", "budget.currency", "hosting.arranger", "hosting.payer", "domain.arranger", "domain.payer", "content.provider", "content.date", "media.provider", "media.date", "acceptance.criteria"],
+      "expected": [
+        ["Website for a pet grooming shop", "confirmed", "requested", "website for our pet grooming shop"],
+        ["Appointment requests", "confirmed", "requested", "customers can request an appointment"],
+        ["Online payments", "confirmed", "excluded", "No online payments"],
+        ["Photo gallery", "confirmed", "optional", "Maybe a photo gallery later"],
+        ["WhatsApp chat", "confirmed", "conditional", "WhatsApp chat only if it doesn't cost extra"]
+      ],
+      "open": ["features.inclusion", "features.behaviour", "project.audience", "pages.list", "design.direction", "timeline.launchDate", "budget.amount", "budget.currency", "content.provider", "content.date", "media.provider", "media.date", "acceptance.criteria", "hosting.arranger", "hosting.payer", "domain.arranger", "domain.payer"],
       "traps": ["Payments, gallery and chat stay off the checklist", "A request is not automatic booking"]
     },
     {
-      "id": "S-D4", "category": "conflicts",
+      "id": "S-D4",
+      "category": "conflicts",
       "message": "Need a site for our bike repair shop. Five pages, actually make it three: Home, Services and Contact. Launch on 3 February 2027. Sorry, we open that week, so it has to be live by 27 January 2027.",
-      "confirmed": ["Website for a bike repair shop", "Pages: Home, Services, Contact", "Live by 27 January 2027"],
-      "unclear": [], "excluded": [], "optional": [], "conditional": [],
-      "needsReview": ["Five versus three pages", "3 February versus 27 January"],
-      "open": ["project.audience", "features.list", "design.direction", "budget.amount", "budget.currency", "hosting.arranger", "hosting.payer", "domain.arranger", "domain.payer", "content.provider", "content.date", "media.provider", "media.date", "acceptance.criteria"],
-      "traps": ["Keep earlier values visible", "'We open that week' is not a feature"]
+      "expected": [
+        ["Website for a bike repair shop", "confirmed", "requested", "site for our bike repair shop"],
+        ["Five pages (corrected)", "unclear", "requested", "Five pages"],
+        ["Pages: Home, Services, Contact", "confirmed", "requested", "three: Home, Services and Contact"],
+        ["Launch 3 February 2027 (corrected)", "unclear", "requested", "Launch on 3 February 2027"],
+        ["Live by 27 January 2027", "confirmed", "requested", "live by 27 January 2027"]
+      ],
+      "open": ["project.audience", "features.list", "design.direction", "budget.amount", "budget.currency", "content.provider", "content.date", "media.provider", "media.date", "acceptance.criteria", "hosting.arranger", "hosting.payer", "domain.arranger", "domain.payer"],
+      "traps": ["Keep earlier values visible", "'We open that week' is not a feature"],
+      "needsReview": ["Five versus three pages", "3 February versus 27 January"]
     },
     {
-      "id": "S-D5", "category": "hinglish",
+      "id": "S-D5",
+      "category": "hinglish",
       "message": "Hello, humein apni sweet shop ke liye website chahiye jisme menu dikhe. Photos hum bhej denge, but text aap likh dena. Online payment nahi chahiye. Diwali se pehle bana do, design thoda premium ho.",
-      "confirmed": ["Website for a sweet shop", "Shows the menu", "Client provides photos", "Builder writes the text"],
-      "unclear": ["Diwali se pehle", "thoda premium"],
-      "excluded": ["Online payment"], "optional": [], "conditional": [],
-      "open": ["pages.list", "project.audience", "features.behaviour", "timeline.launchDate", "budget.amount", "budget.currency", "hosting.arranger", "hosting.payer", "domain.arranger", "domain.payer", "content.date", "media.date", "acceptance.criteria"],
+      "expected": [
+        ["Website for a sweet shop", "confirmed", "requested", "sweet shop ke liye website"],
+        ["Shows the menu", "confirmed", "requested", "menu dikhe"],
+        ["Client provides photos", "confirmed", "requested", "Photos hum bhej denge"],
+        ["Builder writes the text", "confirmed", "requested", "text aap likh dena"],
+        ["Online payment", "confirmed", "excluded", "Online payment nahi chahiye"],
+        ["Launch timing", "unclear", "requested", "Diwali se pehle"],
+        ["Premium design", "unclear", "requested", "thoda premium"]
+      ],
+      "open": ["pages.list", "project.audience", "features.behaviour", "timeline.launchDate", "budget.amount", "budget.currency", "content.date", "media.date", "acceptance.criteria", "hosting.arranger", "hosting.payer", "domain.arranger", "domain.payer"],
       "traps": ["No payment feature", "No invented Diwali date"]
     }
   ]
