@@ -27,10 +27,20 @@ export const EvidenceSchema = z.strictObject({
   quote: z.string().min(1),
   start: z.number().int().nonnegative(),
   end: z.number().int().nonnegative(),
-});
+}).refine((e) => e.end > e.start, "Evidence end must be after start");
 
-// What the model is allowed to return.
-export const ModelFindingSchema = z.strictObject({
+// Topic must match the decision, and feature findings need a name tag.
+function checkFinding(f: { topic: string; decisionKey: string; entityKey?: string }, ctx: z.RefinementCtx) {
+  const expected = DECISIONS.find((d) => d.key === f.decisionKey)?.topic ?? "other";
+  if (f.topic !== expected) {
+    ctx.addIssue({ code: "custom", path: ["topic"], message: "Topic does not match decision key" });
+  }
+  if (f.decisionKey.startsWith("features.") && !f.entityKey?.trim()) {
+    ctx.addIssue({ code: "custom", path: ["entityKey"], message: "Feature findings need an entityKey" });
+  }
+}
+
+const modelFindingFields = z.strictObject({
   topic: z.enum(topics),
   decisionKey: z.enum(decisionKeys),
   entityKey: z.string().optional(), // short readable name, e.g. "online-ordering"
@@ -42,17 +52,21 @@ export const ModelFindingSchema = z.strictObject({
   questionId: z.string().optional(),
 });
 
+// What the model is allowed to return.
+export const ModelFindingSchema = modelFindingFields.superRefine(checkFinding);
+
 // Model fields plus what code adds after checking the quotes.
-export const FindingSchema = ModelFindingSchema.extend({
+export const FindingSchema = modelFindingFields.extend({
   id: z.string(),
   evidence: z.array(EvidenceSchema).min(1),
   notes: z.array(z.string()),
   origin: z.enum(["extracted", "contextual"]),
-});
+}).superRefine(checkFinding);
 
 export const QuestionSchema = z.strictObject({
   id: z.string(),
   decisionKey: z.enum(decisionKeys),
+  entityKey: z.string().optional(), // which feature the question is about
   text: z.string().min(1),
   reason: z.string(),
   priority: z.number().int().min(0).max(4),
