@@ -1,3 +1,4 @@
+import { applyFindingGuards } from "./guards";
 import { randomUUID } from "node:crypto";
 import {
   LIMITS,
@@ -50,13 +51,15 @@ export function validateFindings(
       continue;
     }
 
-    findings.push({
-      ...parsed.data,
-      id: `finding-${randomUUID()}`,
-      evidence,
-      notes: [],
-      origin: "extracted",
-    });
+     findings.push(
+      applyFindingGuards({
+        ...parsed.data,
+        id: `finding-${randomUUID()}`,
+        evidence,
+        notes: [],
+        origin: "extracted",
+      }),
+    );
   }
 
   return { findings, rejected };
