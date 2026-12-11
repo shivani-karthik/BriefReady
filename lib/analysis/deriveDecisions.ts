@@ -1,3 +1,4 @@
+import { detectConflicts } from "./conflicts";
 import type { Finding, OpenDecision } from "../contract";
 import { DECISIONS } from "../slots";
 import { activeFindings, decisionId, type State } from "../state";
@@ -14,6 +15,7 @@ export function deriveDecisions(state: State): OpenDecision[] {
 
   const findings = activeFindings(state);
   const open: OpenDecision[] = [];
+  const conflicted = new Set(detectConflicts(findings).flatMap((c) => c.findingIds));
 
   const featureKeys = [
     ...new Set(
@@ -38,7 +40,7 @@ export function deriveDecisions(state: State): OpenDecision[] {
 
     // Opposing qualifiers or any unresolved statement need review.
     const unresolved =
-      related.some((f) => !settled(f)) ||
+      related.some((f) => !settled(f) || conflicted.has(f.id)) ||
       (hasRequested && hasExcluded);
 
     if (related.length > 0 && !unresolved) return;

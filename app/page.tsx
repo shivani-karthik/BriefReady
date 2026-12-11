@@ -1,10 +1,12 @@
 "use client";
 
+import { detectConflicts } from "../lib/analysis/conflicts";
+
 import { useReducer, useState, type FormEvent } from "react";
 import BriefWorkspace from "../components/BriefWorkspace";
 import { analyse } from "../lib/api";
 import { LIMITS, type Source } from "../lib/contract";
-import { initialState, reducer } from "../lib/state";
+import { activeFindings, initialState, reducer } from "../lib/state";
 import { deriveDecisions } from "../lib/analysis/deriveDecisions";
 import DecisionPanel from "../components/DecisionPanel";
 
@@ -20,6 +22,8 @@ export default function Home() {
 
   const tooLong = text.length > LIMITS.messageChars;
   const hasResult = state.sources.length > 0;
+  const conflicts = detectConflicts(activeFindings(state));
+  const conflictedIds = new Set(conflicts.flatMap((c) => c.findingIds));
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -145,13 +149,20 @@ export default function Home() {
                 before agreeing to the brief.
               </p>
 
+              {conflicts.length > 0 && (
+                <div role="note" className="rounded-lg border border-amber-600 p-3">
+                  <p className="font-semibold">Check conflicting statements</p>
+                  <p>Different values or opposing instructions need confirmation. Both statements remain below; neither is treated as settled.</p>
+                </div>
+              )}
+
               {state.findings.map((finding) => (
                 <article
                   key={finding.id}
                   className="space-y-2 border-t border-neutral-500/30 pt-4"
                 >
                   <p className="font-semibold">
-                    {finding.status === "confirmed" ? "Confirmed" : "Unclear"}
+                    {conflictedIds.has(finding.id) ? "Unclear · potential conflict" : finding.status === "confirmed" ? "Confirmed" : "Unclear"}
                     {" · "}
                     {finding.qualifier}
                   </p>
@@ -200,7 +211,7 @@ export default function Home() {
               dispatch={dispatch}
               derived={{
   openDecisions: deriveDecisions(state),
-  conflicts: [],
+  conflicts,
 }}
             />
           </div>

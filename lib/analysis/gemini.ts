@@ -2,7 +2,6 @@ import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 import {
   LIMITS,
-  ModelFindingSchema,
   SourceSchema,
   type AnalysisResult,
   type Source,
@@ -71,6 +70,12 @@ For every finding:
 - Optional, conditional and unknown findings must have status unclear.
 - An exclusion may be confirmed, but is not a requested deliverable.
 - Keep each finding focused on one decision.
+- Preserve earlier statements when the source corrects itself. Do not silently select the latest value.
+- For different values of the same decision, extract each value separately as unclear with its own exact quote.
+- Keep the same decisionKey for both versions, so they can be compared.
+- Retain explicit earlier page counts even if followed by a revised page list.
+- Include stated page counts in descriptions (for example, "Five pages" and "Three pages: Home, Services and Contact").
+- Different content-delivery and launch dates answer different decisions and are not automatically conflicts.
 - Separate who provides content from when they provide it.
 - Separate budget amount from currency.
 - Never convert "quickly" or "ASAP" into an invented date.
