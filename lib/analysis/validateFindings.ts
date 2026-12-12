@@ -26,7 +26,10 @@ export function validateFindings(
     if (!parsed.success) {
       rejected.push({
         entry,
-        reason: "Invalid finding structure",
+        reason: `invalid_structure:${[...new Set(parsed.error.issues.map((issue) => {
+          const field = String(issue.path[0] ?? "finding");
+          return ["topic", "decisionKey", "entityKey", "category", "status", "qualifier", "description", "evidenceRefs", "questionId"].includes(field) ? field : "finding";
+        }))].join(",")}`,
       });
       continue;
     }

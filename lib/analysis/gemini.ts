@@ -70,6 +70,13 @@ For every finding:
 - Optional, conditional and unknown findings must have status unclear.
 - An exclusion may be confirmed, but is not a requested deliverable.
 - Keep each finding focused on one decision.
+- Check every clause for timing, budget, style, ownership and scope, including vague constraints.
+- Vague timing such as "soon", "ASAP" or "jaldi" must be a separate unclear timeline.launchDate finding, even if its words also appear in a project quote.
+- Vague affordability such as "nothing too expensive", "affordable" or "kam budget" must be a separate unclear budget.amount constraint. Do not infer a number, currency or exclusion.
+- Festival or relative deadlines without an explicit calendar date and year remain unclear. Preserve the wording; never infer the holiday date or year.
+- Use the shortest complete supporting clause that preserves qualifiers. Do not span unrelated sentences just to join two adjectives.
+- When a finding has separate supporting phrases, use separate evidenceRefs with exact continuous quotes for each phrase.
+- Before returning, recheck that each stated budget and timing constraint has its own finding, not just a mention inside another finding's evidence.
 - Preserve earlier statements when the source corrects itself. Do not silently select the latest value.
 - For different values of the same decision, extract each value separately as unclear with its own exact quote.
 - Keep the same decisionKey for both versions, so they can be compared.

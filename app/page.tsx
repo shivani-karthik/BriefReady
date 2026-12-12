@@ -3,6 +3,7 @@
 import { detectConflicts } from "../lib/analysis/conflicts";
 
 import { useReducer, useState, type FormEvent } from "react";
+import RejectedItems from "../components/RejectedItems";
 import BriefWorkspace from "../components/BriefWorkspace";
 import { analyse } from "../lib/api";
 import { LIMITS, type Source } from "../lib/contract";
@@ -190,12 +191,7 @@ export default function Home() {
                 <p>No validated findings to display.</p>
               )}
 
-              {state.rejected.length > 0 && (
-                <p className="text-sm">
-                  {state.rejected.length} item(s) failed structure or source
-                  validation and were left out.
-                </p>
-              )}
+              <RejectedItems items={state.rejected} />
             </section>
           </div>
                     <div className={panel}>
