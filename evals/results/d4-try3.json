@@ -1,0 +1,171 @@
+{
+  "runDate": "2026-12-12T04:38:38.368Z",
+  "model": "gemini-3.5-flash-lite",
+  "commit": "2709db0",
+  "summary": {
+    "cases": 1,
+    "failedCases": 0,
+    "calls": 1,
+    "evidenceTotal": 5,
+    "evidenceBad": 0,
+    "rejected": 0,
+    "possibleMisses": 0,
+    "possibleQualifierErrors": 0,
+    "possibleChecklistLeaks": 0
+  },
+  "results": [
+    {
+      "id": "S-D4",
+      "attempts": [
+        {
+          "ms": 1521,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Need a site for our bike repair shop",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D4",
+                  "quote": "Need a site for our bike repair shop."
+                }
+              ],
+              "id": "finding-2c3bf3d1-8056-47ac-8142-3c1c3af5f47b",
+              "evidence": [
+                {
+                  "sourceId": "S-D4",
+                  "quote": "Need a site for our bike repair shop.",
+                  "start": 0,
+                  "end": 37
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "pages",
+              "decisionKey": "pages.list",
+              "category": "deliverable",
+              "status": "unclear",
+              "qualifier": "requested",
+              "description": "Five pages",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D4",
+                  "quote": "Five pages, actually make it three: Home, Services and Contact."
+                }
+              ],
+              "id": "finding-4078015c-5a11-49c6-b956-1e87f08d2fb1",
+              "evidence": [
+                {
+                  "sourceId": "S-D4",
+                  "quote": "Five pages, actually make it three: Home, Services and Contact.",
+                  "start": 38,
+                  "end": 101
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "pages",
+              "decisionKey": "pages.list",
+              "category": "deliverable",
+              "status": "unclear",
+              "qualifier": "requested",
+              "description": "Three pages: Home, Services and Contact",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D4",
+                  "quote": "Five pages, actually make it three: Home, Services and Contact."
+                }
+              ],
+              "id": "finding-00330009-c0a0-43d9-842f-a955d00e739b",
+              "evidence": [
+                {
+                  "sourceId": "S-D4",
+                  "quote": "Five pages, actually make it three: Home, Services and Contact.",
+                  "start": 38,
+                  "end": 101
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "timeline",
+              "decisionKey": "timeline.launchDate",
+              "category": "date",
+              "status": "unclear",
+              "qualifier": "requested",
+              "description": "Launch on 3 February 2027",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D4",
+                  "quote": "Launch on 3 February 2027."
+                }
+              ],
+              "id": "finding-d10c84fe-262e-4967-8351-62ac975f3d64",
+              "evidence": [
+                {
+                  "sourceId": "S-D4",
+                  "quote": "Launch on 3 February 2027.",
+                  "start": 102,
+                  "end": 128
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "timeline",
+              "decisionKey": "timeline.launchDate",
+              "category": "date",
+              "status": "unclear",
+              "qualifier": "requested",
+              "description": "Live by 27 January 2027",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-D4",
+                  "quote": "it has to be live by 27 January 2027."
+                }
+              ],
+              "id": "finding-6dbb3466-d9ed-415b-b858-ebef0b9fc7d4",
+              "evidence": [
+                {
+                  "sourceId": "S-D4",
+                  "quote": "it has to be live by 27 January 2027.",
+                  "start": 158,
+                  "end": 195
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 5,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Need a site for our bike repair shop"
+        ]
+      }
+    }
+  ]
+}
