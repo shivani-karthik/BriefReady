@@ -34,17 +34,17 @@ export default function DecisionPanel({
   }
 
   return (
-    <section className="space-y-6">
+    <section className="br-decision-grid">
       <div className="space-y-3">
-        <h2 className="text-2xl font-semibold">Decisions to settle</h2>
+        <h2 className="text-2xl font-semibold">Details to confirm</h2>
         <p className="text-sm">
-          Missing means no answer was found in the extracted requirements.
+          These details don’t yet have a settled answer in your draft.
           Check the original request in case something was missed.
         </p>
 
         {open.length === 0 && <p>No open decisions identified.</p>}
 
-        <ul className="space-y-2">
+        <ul className="br-decision-list">
           {open.map((decision) => {
             const label = DECISIONS.find(
               (d) => d.key === decision.key,
@@ -52,9 +52,9 @@ export default function DecisionPanel({
 
             return (
               <li key={decisionId(decision.key, decision.entityKey)}>
-                <strong>
-                  {decision.state === "missing" ? "Missing" : "Unclear"}:
-                </strong>{" "}
+                <span className={`br-badge br-badge-${decision.state === "missing" ? "missing" : "unclear"}`}>
+                  {decision.state === "missing" ? "Not specified" : "Unclear"}
+                </span>{" "}
                 {label}
                 {decision.entityKey
                   ? ` (${decision.entityKey.replace(/-/g, " ")})`
@@ -67,7 +67,7 @@ export default function DecisionPanel({
       </div>
 
       <div className="space-y-3">
-        <h2 className="text-2xl font-semibold">Questions for the client</h2>
+        <h2 className="text-2xl font-semibold">Ask your client</h2>
         <p className="text-sm">
           Start with these {questions.length} questions. You can edit them
           before sending.
@@ -82,7 +82,7 @@ export default function DecisionPanel({
           value={text}
           onChange={(event) => setEditedText(event.target.value)}
           rows={8}
-          className="w-full rounded-lg border border-neutral-500 bg-transparent p-3"
+          className="br-textarea w-full"
         />
 
         <div className="flex flex-wrap gap-3">
@@ -90,7 +90,7 @@ export default function DecisionPanel({
             type="button"
             disabled={!text.trim()}
             onClick={copy}
-            className="rounded-lg border border-neutral-500 px-4 py-2 disabled:opacity-50"
+            className="br-button br-button-primary"
           >
             Copy questions
           </button>
@@ -104,7 +104,7 @@ export default function DecisionPanel({
                   setMessage("");
                 }
               }}
-              className="rounded-lg border border-neutral-500 px-4 py-2"
+              className="br-button"
             >
               Restore suggested questions
             </button>
