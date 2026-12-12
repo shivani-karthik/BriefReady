@@ -56,7 +56,25 @@ export async function analyse(
       signal:AbortSignal.timeout(60_000),
     });
 
-    const parsed=ResponseSchema.safeParse(await response.json());
+        const body: unknown = await response.json().catch(() => null);
+    const parsed = ResponseSchema.safeParse(body);
+
+    // Vercel may return HTML or an empty body when blocking requests.
+    if (response.status === 429) {
+      if (
+        parsed.success &&
+        !parsed.data.ok &&
+        parsed.data.code === "rate_limited"
+      ) {
+        return parsed.data;
+      }
+
+      return {
+        ok: false,
+        code: "rate_limited",
+        message: "Too many requests. Please wait a minute before trying again.",
+      };
+    }
 
     if(!parsed.success){
       throw new Error("Invalid server response");

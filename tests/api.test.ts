@@ -127,3 +127,23 @@ describe("analyse API client", () => {
     });
   });
 });
+it.each(["<html>Too many requests</html>", ""])(
+  "handles a firewall 429 response with body %j",
+  async (body) => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(body, {
+          status: 429,
+          headers: { "Content-Type": "text/html" },
+        }),
+      ),
+    );
+
+    expect(await analyse(request)).toEqual({
+      ok: false,
+      code: "rate_limited",
+      message: "Too many requests. Please wait a minute before trying again.",
+    });
+  },
+);
