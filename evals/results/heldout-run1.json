@@ -1,0 +1,1689 @@
+{
+  "runDate": "2026-12-12T15:43:05.644Z",
+  "model": "live-90dd288",
+  "commit": "90dd288",
+  "summary": {
+    "cases": 10,
+    "failedCases": 0,
+    "calls": 10,
+    "evidenceTotal": 52,
+    "evidenceBad": 0,
+    "rejected": 1,
+    "possibleMisses": 0,
+    "possibleQualifierErrors": 7,
+    "possibleChecklistLeaks": 0
+  },
+  "results": [
+    {
+      "id": "S-H1",
+      "attempts": [
+        {
+          "ms": 2969,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Build something online for catering work",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H1",
+                  "quote": "need something online for my catering work"
+                }
+              ],
+              "id": "finding-ecc7dba9-4aec-47c9-97b8-f9628300829b",
+              "evidence": [
+                {
+                  "sourceId": "S-H1",
+                  "quote": "need something online for my catering work",
+                  "start": 0,
+                  "end": 42
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "design",
+              "decisionKey": "design.direction",
+              "category": "constraint",
+              "status": "unclear",
+              "qualifier": "unknown",
+              "description": "Should look good",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H1",
+                  "quote": "should look good"
+                }
+              ],
+              "id": "finding-6d9a3579-c302-4580-836b-e35014474fba",
+              "evidence": [
+                {
+                  "sourceId": "S-H1",
+                  "quote": "should look good",
+                  "start": 44,
+                  "end": 60
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.list",
+              "entityKey": "easy-contact",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "People can contact easily",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H1",
+                  "quote": "people can contact me easily"
+                }
+              ],
+              "id": "finding-0fcdee11-500e-43ae-a410-7bfcc9f098fc",
+              "evidence": [
+                {
+                  "sourceId": "S-H1",
+                  "quote": "people can contact me easily",
+                  "start": 65,
+                  "end": 93
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "timeline",
+              "decisionKey": "timeline.launchDate",
+              "category": "date",
+              "status": "unclear",
+              "qualifier": "unknown",
+              "description": "Do it asap",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H1",
+                  "quote": "do it asap"
+                }
+              ],
+              "id": "finding-a13a4af2-c7fd-4853-84d1-a0489ecb3e42",
+              "evidence": [
+                {
+                  "sourceId": "S-H1",
+                  "quote": "do it asap",
+                  "start": 95,
+                  "end": 105
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation.",
+                "The calendar date and year still need confirmation; no date has been inferred."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "budget",
+              "decisionKey": "budget.amount",
+              "category": "constraint",
+              "status": "unclear",
+              "qualifier": "unknown",
+              "description": "Will discuss money later",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H1",
+                  "quote": "will discuss money later"
+                }
+              ],
+              "id": "finding-86db328a-8231-4240-abdd-f5e1531dfe32",
+              "evidence": [
+                {
+                  "sourceId": "S-H1",
+                  "quote": "will discuss money later",
+                  "start": 107,
+                  "end": 131
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 5,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [
+          "Design",
+          "Launch timing",
+          "Budget"
+        ],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Build something online for catering work",
+          "People can contact easily"
+        ]
+      }
+    },
+    {
+      "id": "S-H2",
+      "attempts": [
+        {
+          "ms": 3488,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Build a two-page site for our dental clinic: Home and Book a Visit",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "Please build a two-page site for our dental clinic: Home and Book a Visit."
+                }
+              ],
+              "id": "finding-014a65f9-2fd2-4294-ab46-0b7872d63e15",
+              "evidence": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "Please build a two-page site for our dental clinic: Home and Book a Visit.",
+                  "start": 0,
+                  "end": 74
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "pages",
+              "decisionKey": "pages.list",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Two pages: Home and Book a Visit",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "Two-page site for our dental clinic: Home and Book a Visit."
+                }
+              ],
+              "id": "finding-5b6e3e1e-70a4-4a6e-8164-db38de989a67",
+              "evidence": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "two-page site for our dental clinic: Home and Book a Visit.",
+                  "start": 15,
+                  "end": 74
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.list",
+              "entityKey": "appointment-booking",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "The booking page should collect name, phone number and preferred date",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "The booking page should collect name, phone number and preferred date"
+                }
+              ],
+              "id": "finding-fb47fdde-06ad-4a77-a08f-da7c7aa16acd",
+              "evidence": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "The booking page should collect name, phone number and preferred date",
+                  "start": 75,
+                  "end": 144
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.behaviour",
+              "entityKey": "appointment-booking",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Our receptionist will confirm by phone",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "our receptionist will confirm by phone."
+                }
+              ],
+              "id": "finding-65d0a97b-bd5b-4bd6-aa72-427110cd249d",
+              "evidence": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "our receptionist will confirm by phone.",
+                  "start": 150,
+                  "end": 189
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "content",
+              "decisionKey": "content.date",
+              "category": "date",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Written content delivery date by 8 February 2027",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "text by 8 February 2027."
+                }
+              ],
+              "id": "finding-e65ff35e-3594-4980-915e-880d684da29b",
+              "evidence": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "text by 8 February 2027.",
+                  "start": 215,
+                  "end": 239
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "media",
+              "decisionKey": "media.date",
+              "category": "date",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Photo delivery date by 8 February 2027",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "We'll provide photos"
+                },
+                {
+                  "sourceId": "S-H2",
+                  "quote": "by 8 February 2027."
+                }
+              ],
+              "id": "finding-cd5a7754-13ea-40e5-8907-2643bf08b216",
+              "evidence": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "We'll provide photos",
+                  "start": 190,
+                  "end": 210
+                },
+                {
+                  "sourceId": "S-H2",
+                  "quote": "by 8 February 2027.",
+                  "start": 220,
+                  "end": 239
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "media",
+              "decisionKey": "media.provider",
+              "category": "responsibility",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "We'll provide photos",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "We'll provide photos"
+                }
+              ],
+              "id": "finding-ad12ed3b-55f3-42f3-a759-ad68d1f5bf9e",
+              "evidence": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "We'll provide photos",
+                  "start": 190,
+                  "end": 210
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "hosting",
+              "decisionKey": "domain.arranger",
+              "category": "responsibility",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "We already own the domain",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "We already own the domain"
+                }
+              ],
+              "id": "finding-afd14295-e42e-42d7-92b0-e3342753933e",
+              "evidence": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "We already own the domain",
+                  "start": 240,
+                  "end": 265
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "hosting",
+              "decisionKey": "hosting.arranger",
+              "category": "responsibility",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "You arrange hosting",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "you arrange hosting"
+                }
+              ],
+              "id": "finding-3b7a3b8d-dfe3-49f3-a581-b764fa6e15dc",
+              "evidence": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "you arrange hosting",
+                  "start": 267,
+                  "end": 286
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "hosting",
+              "decisionKey": "hosting.payer",
+              "category": "responsibility",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "We'll pay for hosting",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "we'll pay for it."
+                }
+              ],
+              "id": "finding-abe3e917-0a2c-48e0-943e-b6d441a73e23",
+              "evidence": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "we'll pay for it.",
+                  "start": 291,
+                  "end": 308
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "timeline",
+              "decisionKey": "timeline.launchDate",
+              "category": "date",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Go live on 22 February 2027",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "It should go live on 22 February 2027."
+                }
+              ],
+              "id": "finding-f4fdebeb-f684-497c-be3b-6d45b5e02b90",
+              "evidence": [
+                {
+                  "sourceId": "S-H2",
+                  "quote": "It should go live on 22 February 2027.",
+                  "start": 309,
+                  "end": 347
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": [
+            {
+              "entry": {
+                "topic": "content",
+                "decisionKey": "content.provider",
+                "category": "responsibility",
+                "status": "confirmed",
+                "qualifier": "requested",
+                "description": "We'll provide text",
+                "evidenceRefs": [
+                  {
+                    "sourceId": "S-H2",
+                    "quote": "We'll provide... text"
+                  }
+                ]
+              },
+              "reason": "quote_not_found"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "evidenceTotal": 12,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Build a two-page site for our dental clinic: Home and Book a Visit",
+          "Two pages: Home and Book a Visit",
+          "The booking page should collect name, phone number and preferred date",
+          "Our receptionist will confirm by phone",
+          "Written content delivery date by 8 February 2027",
+          "Photo delivery date by 8 February 2027",
+          "We'll provide photos",
+          "We already own the domain",
+          "You arrange hosting",
+          "We'll pay for hosting",
+          "Go live on 22 February 2027"
+        ]
+      }
+    },
+    {
+      "id": "S-H3",
+      "attempts": [
+        {
+          "ms": 5975,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Website for our gym please",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H3",
+                  "quote": "Website for our gym please"
+                }
+              ],
+              "id": "finding-d5b98b74-7d2f-47ea-8524-7b766f220873",
+              "evidence": [
+                {
+                  "sourceId": "S-H3",
+                  "quote": "Website for our gym please",
+                  "start": 0,
+                  "end": 26
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "member-login",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "excluded",
+              "description": "No member login",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H3",
+                  "quote": "No member login"
+                }
+              ],
+              "id": "finding-825512d6-5c3c-4bd4-841a-e97f008b0289",
+              "evidence": [
+                {
+                  "sourceId": "S-H3",
+                  "quote": "No member login",
+                  "start": 28,
+                  "end": 43
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "merchandise-sale",
+              "category": "feature",
+              "status": "unclear",
+              "qualifier": "optional",
+              "description": "We might sell merchandise later",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H3",
+                  "quote": "We might sell merchandise later"
+                }
+              ],
+              "id": "finding-5b0dfa07-0c35-4995-a339-4612a04a11f6",
+              "evidence": [
+                {
+                  "sourceId": "S-H3",
+                  "quote": "We might sell merchandise later",
+                  "start": 45,
+                  "end": 76
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "trainer-profiles",
+              "category": "feature",
+              "status": "unclear",
+              "qualifier": "conditional",
+              "description": "Show trainer profiles only if the trainers agree",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H3",
+                  "quote": "Show trainer profiles only if the trainers agree"
+                }
+              ],
+              "id": "finding-516169a2-6d7c-46bc-9f0b-6d650f1ee0c6",
+              "evidence": [
+                {
+                  "sourceId": "S-H3",
+                  "quote": "Show trainer profiles only if the trainers agree",
+                  "start": 78,
+                  "end": 126
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "class-schedule",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Class schedule must be there",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H3",
+                  "quote": "Class schedule must be there"
+                }
+              ],
+              "id": "finding-89ff5853-d824-4f26-a739-f9ab0eb4e7b3",
+              "evidence": [
+                {
+                  "sourceId": "S-H3",
+                  "quote": "Class schedule must be there",
+                  "start": 128,
+                  "end": 156
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 5,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Website for our gym please",
+          "No member login",
+          "Class schedule must be there"
+        ]
+      }
+    },
+    {
+      "id": "S-H4",
+      "attempts": [
+        {
+          "ms": 1696,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "We need a site for our boutique showing the new collection.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H4",
+                  "quote": "We need a site for our boutique showing the new collection."
+                }
+              ],
+              "id": "finding-8807d796-eaff-4d17-ac65-ea0c244cf55f",
+              "evidence": [
+                {
+                  "sourceId": "S-H4",
+                  "quote": "We need a site for our boutique showing the new collection.",
+                  "start": 0,
+                  "end": 59
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "pricing",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "excluded",
+              "description": "Don't add prices.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H4",
+                  "quote": "Don't add prices."
+                }
+              ],
+              "id": "finding-0c388ee7-eada-444e-a4e2-5d94d671fd69",
+              "evidence": [
+                {
+                  "sourceId": "S-H4",
+                  "quote": "Don't add prices.",
+                  "start": 60,
+                  "end": 77
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "online-ordering",
+              "category": "feature",
+              "status": "unclear",
+              "qualifier": "conditional",
+              "description": "Online ordering if we can manage deliveries by then, otherwise skip it.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H4",
+                  "quote": "Online ordering if we can manage deliveries by then, otherwise skip it."
+                }
+              ],
+              "id": "finding-8e305601-0e7f-4fa1-a39b-0771ac207440",
+              "evidence": [
+                {
+                  "sourceId": "S-H4",
+                  "quote": "Online ordering if we can manage deliveries by then, otherwise skip it.",
+                  "start": 78,
+                  "end": 149
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "newsletter",
+              "category": "feature",
+              "status": "unclear",
+              "qualifier": "optional",
+              "description": "A newsletter would be nice but not necessary.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H4",
+                  "quote": "A newsletter would be nice but not necessary."
+                }
+              ],
+              "id": "finding-0655ba26-0eb1-4c5a-916e-f35f4a49d86e",
+              "evidence": [
+                {
+                  "sourceId": "S-H4",
+                  "quote": "A newsletter would be nice but not necessary.",
+                  "start": 150,
+                  "end": 195
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 4,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [
+          "Unclear reference ('by then')"
+        ],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "We need a site for our boutique showing the new collection.",
+          "Don't add prices."
+        ]
+      }
+    },
+    {
+      "id": "S-H5",
+      "attempts": [
+        {
+          "ms": 2061,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Site for our cafe",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H5",
+                  "quote": "Site for our cafe"
+                }
+              ],
+              "id": "finding-d09bc174-cf81-4da0-94ec-a61745079d1b",
+              "evidence": [
+                {
+                  "sourceId": "S-H5",
+                  "quote": "Site for our cafe",
+                  "start": 0,
+                  "end": 17
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "media",
+              "decisionKey": "media.date",
+              "category": "date",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Photos on 4 January 2027",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H5",
+                  "quote": "We'll send the photos on 4 January 2027."
+                }
+              ],
+              "id": "finding-ffef7ba3-86fc-4bb5-ad5d-4c7c35bba50a",
+              "evidence": [
+                {
+                  "sourceId": "S-H5",
+                  "quote": "We'll send the photos on 4 January 2027.",
+                  "start": 19,
+                  "end": 59
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "table-reservations",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Add table reservations",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H5",
+                  "quote": "Also add table reservations."
+                }
+              ],
+              "id": "finding-f3fea71f-f17e-42fd-a24c-ee4eeed6d386",
+              "evidence": [
+                {
+                  "sourceId": "S-H5",
+                  "quote": "Also add table reservations.",
+                  "start": 60,
+                  "end": 88
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "table-reservations",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "excluded",
+              "description": "Forget reservations",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H5",
+                  "quote": "forget reservations"
+                }
+              ],
+              "id": "finding-cfa91965-284c-47bd-8ee3-ffdafe08f840",
+              "evidence": [
+                {
+                  "sourceId": "S-H5",
+                  "quote": "forget reservations",
+                  "start": 97,
+                  "end": 116
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "media",
+              "decisionKey": "media.date",
+              "category": "date",
+              "status": "unclear",
+              "qualifier": "requested",
+              "description": "Photos will now come on 11 January",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H5",
+                  "quote": "Photos will now come on 11 January."
+                }
+              ],
+              "id": "finding-c68ca428-4e4d-4829-a79e-6a11bf5faeeb",
+              "evidence": [
+                {
+                  "sourceId": "S-H5",
+                  "quote": "Photos will now come on 11 January.",
+                  "start": 141,
+                  "end": 176
+                }
+              ],
+              "notes": [
+                "The calendar date and year still need confirmation; no date has been inferred."
+              ],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 5,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Site for our cafe",
+          "Photos on 4 January 2027",
+          "Add table reservations",
+          "Forget reservations"
+        ]
+      }
+    },
+    {
+      "id": "S-H6",
+      "attempts": [
+        {
+          "ms": 2259,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Build an NGO website",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H6",
+                  "quote": "For our NGO website"
+                }
+              ],
+              "id": "finding-fe2a3266-8566-41c4-889c-50aa176368d3",
+              "evidence": [
+                {
+                  "sourceId": "S-H6",
+                  "quote": "For our NGO website",
+                  "start": 0,
+                  "end": 19
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "budget",
+              "decisionKey": "budget.amount",
+              "category": "constraint",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Budget is INR 15,000",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H6",
+                  "quote": "the budget is INR 15,000"
+                }
+              ],
+              "id": "finding-50f1f3e8-412e-418b-8d62-7f5618e25be4",
+              "evidence": [
+                {
+                  "sourceId": "S-H6",
+                  "quote": "the budget is INR 15,000",
+                  "start": 20,
+                  "end": 44
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "budget",
+              "decisionKey": "budget.amount",
+              "category": "constraint",
+              "status": "unclear",
+              "qualifier": "unknown",
+              "description": "Budget is 20,000 according to partner",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H6",
+                  "quote": "My partner says it's 20,000"
+                }
+              ],
+              "id": "finding-55d5601b-9300-4640-9546-6d59fa191e07",
+              "evidence": [
+                {
+                  "sourceId": "S-H6",
+                  "quote": "My partner says it's 20,000",
+                  "start": 46,
+                  "end": 73
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "budget",
+              "decisionKey": "budget.currency",
+              "category": "constraint",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Budget currency is INR",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H6",
+                  "quote": "INR"
+                }
+              ],
+              "id": "finding-0123fdff-3f11-4caf-8bbf-9aab324a2f6d",
+              "evidence": [
+                {
+                  "sourceId": "S-H6",
+                  "quote": "INR",
+                  "start": 34,
+                  "end": 37
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "content",
+              "decisionKey": "content.provider",
+              "category": "responsibility",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "We will write the content",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H6",
+                  "quote": "We will write the content."
+                }
+              ],
+              "id": "finding-7426d110-9ad6-4200-b6ae-4ed44fa4a41a",
+              "evidence": [
+                {
+                  "sourceId": "S-H6",
+                  "quote": "We will write the content.",
+                  "start": 75,
+                  "end": 101
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "content",
+              "decisionKey": "content.provider",
+              "category": "responsibility",
+              "status": "unclear",
+              "qualifier": "conditional",
+              "description": "Ask if you can write it",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H6",
+                  "quote": "Actually can you write it?"
+                }
+              ],
+              "id": "finding-97a13495-f953-413d-9da7-f485db781361",
+              "evidence": [
+                {
+                  "sourceId": "S-H6",
+                  "quote": "Actually can you write it?",
+                  "start": 102,
+                  "end": 128
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 6,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [
+          "Budget 20,000 (currency not stated)",
+          "Builder writes content"
+        ],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Build an NGO website",
+          "Budget is INR 15,000",
+          "Budget currency is INR",
+          "We will write the content"
+        ]
+      }
+    },
+    {
+      "id": "S-H7",
+      "attempts": [
+        {
+          "ms": 2249,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Website for a salon",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H7",
+                  "quote": "Mere salon ke liye website banani hai"
+                }
+              ],
+              "id": "finding-1745d46c-e74e-461d-9f2d-87373ca5c048",
+              "evidence": [
+                {
+                  "sourceId": "S-H7",
+                  "quote": "Mere salon ke liye website banani hai",
+                  "start": 0,
+                  "end": 37
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.list",
+              "entityKey": "price-list",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Price list",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H7",
+                  "quote": "price list"
+                }
+              ],
+              "id": "finding-3cdfc737-9206-458d-ac43-249c437f2ce8",
+              "evidence": [
+                {
+                  "sourceId": "S-H7",
+                  "quote": "price list",
+                  "start": 43,
+                  "end": 53
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.list",
+              "entityKey": "location-map",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Location map",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H7",
+                  "quote": "location map"
+                }
+              ],
+              "id": "finding-d224c2d9-99b2-4397-99e0-ce3b06926d41",
+              "evidence": [
+                {
+                  "sourceId": "S-H7",
+                  "quote": "location map",
+                  "start": 58,
+                  "end": 70
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.behaviour",
+              "entityKey": "appointment-booking",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Appointments taken on WhatsApp",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H7",
+                  "quote": "Appointment WhatsApp pe lenge"
+                }
+              ],
+              "id": "finding-024a4052-f939-4ab4-8187-bcd5b007707d",
+              "evidence": [
+                {
+                  "sourceId": "S-H7",
+                  "quote": "Appointment WhatsApp pe lenge",
+                  "start": 72,
+                  "end": 101
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "mobile-app",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "excluded",
+              "description": "No app needed",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H7",
+                  "quote": "app ki zarurat nahi"
+                }
+              ],
+              "id": "finding-d2f89fc7-f6cb-4d61-8ed4-f885ee69ebee",
+              "evidence": [
+                {
+                  "sourceId": "S-H7",
+                  "quote": "app ki zarurat nahi",
+                  "start": 103,
+                  "end": 122
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "media",
+              "decisionKey": "media.date",
+              "category": "date",
+              "status": "unclear",
+              "qualifier": "requested",
+              "description": "Photos delivery date next week",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H7",
+                  "quote": "Photos next week de dungi"
+                }
+              ],
+              "id": "finding-993e5907-cb4f-4c2c-aecb-5e77156ce289",
+              "evidence": [
+                {
+                  "sourceId": "S-H7",
+                  "quote": "Photos next week de dungi",
+                  "start": 124,
+                  "end": 149
+                }
+              ],
+              "notes": [
+                "The calendar date and year still need confirmation; no date has been inferred."
+              ],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 6,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Website for a salon",
+          "Price list",
+          "Location map",
+          "Appointments taken on WhatsApp",
+          "No app needed"
+        ]
+      }
+    },
+    {
+      "id": "S-H8",
+      "attempts": [
+        {
+          "ms": 2063,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Coaching class ka website chahiye.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H8",
+                  "quote": "Coaching class ka website chahiye."
+                }
+              ],
+              "id": "finding-59d6a525-2db9-4da7-a0cb-75925ee030b8",
+              "evidence": [
+                {
+                  "sourceId": "S-H8",
+                  "quote": "Coaching class ka website chahiye.",
+                  "start": 0,
+                  "end": 34
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "pages",
+              "decisionKey": "pages.list",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Results wala page zaroor ho.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H8",
+                  "quote": "Results wala page zaroor ho."
+                }
+              ],
+              "id": "finding-f96d23af-d062-4a89-94d7-1ccc4e939534",
+              "evidence": [
+                {
+                  "sourceId": "S-H8",
+                  "quote": "Results wala page zaroor ho.",
+                  "start": 35,
+                  "end": 63
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "blog",
+              "category": "feature",
+              "status": "unclear",
+              "qualifier": "optional",
+              "description": "Blog shayad baad mein.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H8",
+                  "quote": "Blog shayad baad mein."
+                }
+              ],
+              "id": "finding-46893b96-8041-4133-8d0f-ebea68f3d23d",
+              "evidence": [
+                {
+                  "sourceId": "S-H8",
+                  "quote": "Blog shayad baad mein.",
+                  "start": 64,
+                  "end": 86
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "online-fees",
+              "category": "feature",
+              "status": "unclear",
+              "qualifier": "conditional",
+              "description": "Fees online tabhi lena agar charges kam ho.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H8",
+                  "quote": "Fees online tabhi lena agar charges kam ho."
+                }
+              ],
+              "id": "finding-60860605-db99-410a-9b27-c11ef7939f0b",
+              "evidence": [
+                {
+                  "sourceId": "S-H8",
+                  "quote": "Fees online tabhi lena agar charges kam ho.",
+                  "start": 87,
+                  "end": 130
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "timeline",
+              "decisionKey": "timeline.launchDate",
+              "category": "date",
+              "status": "unclear",
+              "qualifier": "unknown",
+              "description": "Jaldi karna thoda.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H8",
+                  "quote": "Jaldi karna thoda."
+                }
+              ],
+              "id": "finding-1ad29976-d13d-45c7-b673-3ca9460a2877",
+              "evidence": [
+                {
+                  "sourceId": "S-H8",
+                  "quote": "Jaldi karna thoda.",
+                  "start": 131,
+                  "end": 149
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation.",
+                "The calendar date and year still need confirmation; no date has been inferred."
+              ],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 5,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [
+          "Launch timing"
+        ],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Coaching class ka website chahiye.",
+          "Results wala page zaroor ho."
+        ]
+      }
+    },
+    {
+      "id": "S-H9",
+      "attempts": [
+        {
+          "ms": 1919,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Website for our flower shop",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H9",
+                  "quote": "We need a website for our flower shop"
+                }
+              ],
+              "id": "finding-2441d5ce-867c-4321-bd6f-27d83b5c91e6",
+              "evidence": [
+                {
+                  "sourceId": "S-H9",
+                  "quote": "We need a website for our flower shop",
+                  "start": 0,
+                  "end": 37
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.list",
+              "entityKey": "product-gallery",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Product gallery",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H9",
+                  "quote": "with a product gallery"
+                }
+              ],
+              "id": "finding-cbeb59cf-b9f6-4238-9a2d-5ac6c14af749",
+              "evidence": [
+                {
+                  "sourceId": "S-H9",
+                  "quote": "with a product gallery",
+                  "start": 38,
+                  "end": 60
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 2,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Website for our flower shop",
+          "Product gallery"
+        ]
+      }
+    },
+    {
+      "id": "S-H10",
+      "attempts": [
+        {
+          "ms": 1495,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "pages",
+              "decisionKey": "pages.list",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "A page with opening hours and address",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H10",
+                  "quote": "our library just needs a page with opening hours and address"
+                }
+              ],
+              "id": "finding-ce66a2c4-9b7a-4402-9ea9-cd1e90a7a71c",
+              "evidence": [
+                {
+                  "sourceId": "S-H10",
+                  "quote": "our library just needs a page with opening hours and address",
+                  "start": 120,
+                  "end": 180
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "login",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "excluded",
+              "description": "No login please",
+              "evidenceRefs": [
+                {
+                  "sourceId": "S-H10",
+                  "quote": "No login please."
+                }
+              ],
+              "id": "finding-133df41a-ce70-4fb3-9515-69fa7375798c",
+              "evidence": [
+                {
+                  "sourceId": "S-H10",
+                  "quote": "No login please.",
+                  "start": 182,
+                  "end": 198
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 2,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "A page with opening hours and address",
+          "No login please"
+        ]
+      }
+    }
+  ]
+}
