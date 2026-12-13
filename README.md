@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BriefReady
 
-## Getting Started
+Paste a client's project request and get an editable draft brief. Findings are labelled Confirmed or Unclear with the client's exact words quoted, excluded, optional and conditional wording is kept separate, and missing decisions stay "To be confirmed".
 
-First, run the development server:
+Team BrainNotFound: Shivani Karthik, Srinika Warrier 
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Live: https://briefready-silk-two.vercel.app/
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What works
+- Paste one request and keep its original wording on screen
+- Gemini review with code-checked quotes, status, and qualifier
+- Conflict flags, open decisions, and client questions
+- Editable brief and checklist, with every edit labelled and the label included in copied text
+- Copy with a manual-copy fallback, and recovery from analysis errors
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Not built yet
+Client-reply analysis, Scope Guard, approved versions, and export/import.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Run it locally
+Requires Node 22 or newer.
 
-## Learn More
+    npm ci
+    npm run dev
 
-To learn more about Next.js, take a look at the following resources:
+Create `.env.local` with your own values (never commit it):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+    GEMINI_API_KEY=your-key
+    GEMINI_MODEL=gemini-3.5-flash-lite
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Checks
+    npm test            unit tests
+    npm run test:e2e    browser tests (the analysis response is faked)
+    npm run build
 
-## Deploy on Vercel
+## Evaluation
+Synthetic, team-written cases are in `evals/`, results in `evals/results/`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+    node evals/run.mjs <cases.json> <results.json> <model-name>
+    npx tsx evals/page-checks.ts <cases.json> <results.json>
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The first needs the app running (or EVAL_URL set to a deployed /api/analyse). The second replays saved results through the app's own logic and makes no AI calls.
+
+## Layout
+- `app/`: main page and `/api/analyse`
+- `lib/analysis/`: Gemini call, quote and qualifier checks, conflicts, open decisions
+- `lib/brief/`: brief builder and reply proposals
+- `lib/contract.ts`, `lib/slots.ts`, `lib/state.ts`: shared data shapes, decision list, state
+- `components/`: screens
+- `tests/`, `e2e/`: tests
+
+## Limits
+- A valid quote can still be misread; users review the meaning.
+- Model answers vary between runs, and analysis occasionally fails and needs a retry.
+- Conflict detection is a heuristic and misses some conflicts.
+- Work lives in the browser tab and is lost on refresh.
+- Text is sent to Google Gemini. Use synthetic or cleaned requests.
+- Thirty synthetic cases do not show general reliability or real-user results.
+
