@@ -1,0 +1,259 @@
+{
+  "runDate": "2026-12-13T06:42:10.969Z",
+  "model": "gemini-3.5-flash-lite",
+  "commit": "a0c68f8",
+  "summary": {
+    "cases": 2,
+    "failedCases": 0,
+    "calls": 2,
+    "evidenceTotal": 7,
+    "evidenceBad": 0,
+    "rejected": 0,
+    "possibleMisses": 0,
+    "possibleQualifierErrors": 0,
+    "possibleChecklistLeaks": 0
+  },
+  "results": [
+    {
+      "id": "SH-D11",
+      "attempts": [
+        {
+          "ms": 4160,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Bakery website",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D11",
+                  "quote": "Meri bakery ke liye website chahiye."
+                }
+              ],
+              "id": "finding-db8ed70a-2fae-4d9c-a3ce-9167e4022cfe",
+              "evidence": [
+                {
+                  "sourceId": "SH-D11",
+                  "quote": "Meri bakery ke liye website chahiye.",
+                  "start": 0,
+                  "end": 36
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.list",
+              "entityKey": "menu-display",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Menu display feature",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D11",
+                  "quote": "Menu dikhana hai."
+                }
+              ],
+              "id": "finding-f6948312-ac00-4558-99d1-4371d87b5480",
+              "evidence": [
+                {
+                  "sourceId": "SH-D11",
+                  "quote": "Menu dikhana hai.",
+                  "start": 37,
+                  "end": 54
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "online-payment",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "excluded",
+              "description": "Online payment",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D11",
+                  "quote": "Online payment nahi chahiye."
+                }
+              ],
+              "id": "finding-0438ab0c-6bb0-4ca6-838d-4719becfe7a6",
+              "evidence": [
+                {
+                  "sourceId": "SH-D11",
+                  "quote": "Online payment nahi chahiye.",
+                  "start": 55,
+                  "end": 83
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 3,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Bakery website",
+          "Menu display feature",
+          "Online payment"
+        ]
+      }
+    },
+    {
+      "id": "SH-D12",
+      "attempts": [
+        {
+          "ms": 1978,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Build a dance academy website",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D12",
+                  "quote": "Dance academy ki website bana do."
+                }
+              ],
+              "id": "finding-a9edcf07-81fa-4288-8055-384481c7b434",
+              "evidence": [
+                {
+                  "sourceId": "SH-D12",
+                  "quote": "Dance academy ki website bana do.",
+                  "start": 0,
+                  "end": 33
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "media",
+              "decisionKey": "media.provider",
+              "category": "responsibility",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Client will send photos",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D12",
+                  "quote": "Photos main bhejungi."
+                }
+              ],
+              "id": "finding-951b9c9e-5fed-49e9-9261-4ea27d7158ca",
+              "evidence": [
+                {
+                  "sourceId": "SH-D12",
+                  "quote": "Photos main bhejungi.",
+                  "start": 34,
+                  "end": 55
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "blog",
+              "category": "feature",
+              "status": "unclear",
+              "qualifier": "optional",
+              "description": "Blog may be included later",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D12",
+                  "quote": "Blog shayad baad mein."
+                }
+              ],
+              "id": "finding-ab697b6b-3e9a-439c-a855-d22673f565fe",
+              "evidence": [
+                {
+                  "sourceId": "SH-D12",
+                  "quote": "Blog shayad baad mein.",
+                  "start": 56,
+                  "end": 78
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "timeline",
+              "decisionKey": "timeline.launchDate",
+              "category": "date",
+              "status": "unclear",
+              "qualifier": "requested",
+              "description": "Needed soon",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D12",
+                  "quote": "Jaldi chahiye."
+                }
+              ],
+              "id": "finding-a8d36e6e-8086-4941-9bc4-65cb4255ca20",
+              "evidence": [
+                {
+                  "sourceId": "SH-D12",
+                  "quote": "Jaldi chahiye.",
+                  "start": 79,
+                  "end": 93
+                }
+              ],
+              "notes": [
+                "The calendar date and year still need confirmation; no date has been inferred."
+              ],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 4,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Build a dance academy website",
+          "Client will send photos"
+        ]
+      }
+    }
+  ]
+}

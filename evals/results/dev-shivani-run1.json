@@ -1,0 +1,1437 @@
+{
+  "runDate": "2026-12-13T06:36:52.121Z",
+  "model": "gemini-3.5-flash-lite",
+  "commit": "a0c68f8",
+  "summary": {
+    "cases": 15,
+    "failedCases": 2,
+    "calls": 15,
+    "evidenceTotal": 39,
+    "evidenceBad": 0,
+    "rejected": 0,
+    "possibleMisses": 0,
+    "possibleQualifierErrors": 5,
+    "possibleChecklistLeaks": 0
+  },
+  "results": [
+    {
+      "id": "SH-D1",
+      "attempts": [
+        {
+          "ms": 3139,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Site for my pottery studio",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D1",
+                  "quote": "Need a site for my pottery studio."
+                }
+              ],
+              "id": "finding-f12cc79a-6f31-44f3-9f89-c92b991b6a93",
+              "evidence": [
+                {
+                  "sourceId": "SH-D1",
+                  "quote": "Need a site for my pottery studio.",
+                  "start": 0,
+                  "end": 34
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "design",
+              "decisionKey": "design.direction",
+              "category": "constraint",
+              "status": "unclear",
+              "qualifier": "unknown",
+              "description": "Classy visual style",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D1",
+                  "quote": "Make it classy"
+                }
+              ],
+              "id": "finding-42f40a4f-a55c-4de5-a771-50087f5cf304",
+              "evidence": [
+                {
+                  "sourceId": "SH-D1",
+                  "quote": "Make it classy",
+                  "start": 35,
+                  "end": 49
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "timeline",
+              "decisionKey": "timeline.launchDate",
+              "category": "date",
+              "status": "unclear",
+              "qualifier": "unknown",
+              "description": "Launch soon timeline",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D1",
+                  "quote": "launch soon."
+                }
+              ],
+              "id": "finding-af7283e0-0381-4e63-8fc0-59f0cb0b290a",
+              "evidence": [
+                {
+                  "sourceId": "SH-D1",
+                  "quote": "launch soon.",
+                  "start": 54,
+                  "end": 66
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation.",
+                "The calendar date and year still need confirmation; no date has been inferred."
+              ],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 3,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [
+          "classy",
+          "soon"
+        ],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Site for my pottery studio"
+        ]
+      }
+    },
+    {
+      "id": "SH-D2",
+      "attempts": [
+        {
+          "ms": 1674,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "We need a website for our book club",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D2",
+                  "quote": "We need a website for our book club."
+                }
+              ],
+              "id": "finding-9b56685c-ec14-4ae2-989b-2ce5e9942b73",
+              "evidence": [
+                {
+                  "sourceId": "SH-D2",
+                  "quote": "We need a website for our book club.",
+                  "start": 0,
+                  "end": 36
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "budget",
+              "decisionKey": "budget.amount",
+              "category": "constraint",
+              "status": "unclear",
+              "qualifier": "unknown",
+              "description": "Keep it affordable",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D2",
+                  "quote": "Keep it affordable."
+                }
+              ],
+              "id": "finding-53ac25a9-9860-41a3-82a4-d2cd28479210",
+              "evidence": [
+                {
+                  "sourceId": "SH-D2",
+                  "quote": "Keep it affordable.",
+                  "start": 37,
+                  "end": 56
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "search-box",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Add a search box",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D2",
+                  "quote": "Add a search box."
+                }
+              ],
+              "id": "finding-7937addd-01b8-4ca3-83e6-e23030068376",
+              "evidence": [
+                {
+                  "sourceId": "SH-D2",
+                  "quote": "Add a search box.",
+                  "start": 57,
+                  "end": 74
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 3,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [
+          "affordable"
+        ],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "We need a website for our book club",
+          "Add a search box"
+        ]
+      }
+    },
+    {
+      "id": "SH-D3",
+      "attempts": [
+        {
+          "ms": 1375,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Build a site for our theatre.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D3",
+                  "quote": "Build a site for our theatre."
+                }
+              ],
+              "id": "finding-6276fb8c-5aa5-420e-b5d8-e5a675d004d3",
+              "evidence": [
+                {
+                  "sourceId": "SH-D3",
+                  "quote": "Build a site for our theatre.",
+                  "start": 0,
+                  "end": 29
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "pages",
+              "decisionKey": "pages.list",
+              "category": "deliverable",
+              "status": "unclear",
+              "qualifier": "requested",
+              "description": "We need a few pages.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D3",
+                  "quote": "We need a few pages."
+                }
+              ],
+              "id": "finding-fa7f2c07-829a-4436-9b19-0b51dbf209c1",
+              "evidence": [
+                {
+                  "sourceId": "SH-D3",
+                  "quote": "We need a few pages.",
+                  "start": 30,
+                  "end": 50
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "media",
+              "decisionKey": "media.date",
+              "category": "date",
+              "status": "unclear",
+              "qualifier": "conditional",
+              "description": "Photos will be sent later.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D3",
+                  "quote": "I can send photos later."
+                }
+              ],
+              "id": "finding-74f0f190-a785-4089-83aa-468df7ae0337",
+              "evidence": [
+                {
+                  "sourceId": "SH-D3",
+                  "quote": "I can send photos later.",
+                  "start": 51,
+                  "end": 75
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation.",
+                "The calendar date and year still need confirmation; no date has been inferred."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "media",
+              "decisionKey": "media.provider",
+              "category": "responsibility",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Speaker provides photos.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D3",
+                  "quote": "I can send photos later."
+                }
+              ],
+              "id": "finding-e38f7d55-b385-4c08-915f-baf5bb3ca10e",
+              "evidence": [
+                {
+                  "sourceId": "SH-D3",
+                  "quote": "I can send photos later.",
+                  "start": 51,
+                  "end": 75
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 4,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Build a site for our theatre.",
+          "Speaker provides photos."
+        ]
+      }
+    },
+    {
+      "id": "SH-D4",
+      "attempts": [
+        {
+          "ms": 2778,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Build a single page website for our choir.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D4",
+                  "quote": "Build a single page website for our choir."
+                }
+              ],
+              "id": "finding-f856ed61-341d-4827-b4ed-9e4a7adc24d9",
+              "evidence": [
+                {
+                  "sourceId": "SH-D4",
+                  "quote": "Build a single page website for our choir.",
+                  "start": 0,
+                  "end": 42
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "pages",
+              "decisionKey": "pages.list",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Single page website",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D4",
+                  "quote": "single page website"
+                }
+              ],
+              "id": "finding-6f227200-2e83-418e-9e3b-b7755b03e0ea",
+              "evidence": [
+                {
+                  "sourceId": "SH-D4",
+                  "quote": "single page website",
+                  "start": 8,
+                  "end": 27
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "timeline",
+              "decisionKey": "timeline.launchDate",
+              "category": "date",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Launch on 14 March 2027.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D4",
+                  "quote": "Launch on 14 March 2027."
+                }
+              ],
+              "id": "finding-354f6f93-fe50-4c9f-8376-c437ab4c83d6",
+              "evidence": [
+                {
+                  "sourceId": "SH-D4",
+                  "quote": "Launch on 14 March 2027.",
+                  "start": 43,
+                  "end": 67
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 3,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Build a single page website for our choir.",
+          "Single page website",
+          "Launch on 14 March 2027."
+        ]
+      }
+    },
+    {
+      "id": "SH-D5",
+      "attempts": [
+        {
+          "ms": 3077,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Build our museum website",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D5",
+                  "quote": "Build our museum website."
+                }
+              ],
+              "id": "finding-fe65e49c-762e-4298-8da2-23118a360d9d",
+              "evidence": [
+                {
+                  "sourceId": "SH-D5",
+                  "quote": "Build our museum website.",
+                  "start": 0,
+                  "end": 25
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "pages",
+              "decisionKey": "pages.list",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Two pages: Home and Tickets only",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D5",
+                  "quote": "Pages are Home and Tickets only."
+                }
+              ],
+              "id": "finding-1d53521e-9dac-4776-aed7-29b36de2a4d4",
+              "evidence": [
+                {
+                  "sourceId": "SH-D5",
+                  "quote": "Pages are Home and Tickets only.",
+                  "start": 26,
+                  "end": 58
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "content",
+              "decisionKey": "content.provider",
+              "category": "responsibility",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Our team will supply the text",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D5",
+                  "quote": "Our team will supply the text."
+                }
+              ],
+              "id": "finding-8482466d-b219-4054-bf73-9735f3059fd5",
+              "evidence": [
+                {
+                  "sourceId": "SH-D5",
+                  "quote": "Our team will supply the text.",
+                  "start": 59,
+                  "end": 89
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 3,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Build our museum website",
+          "Two pages: Home and Tickets only",
+          "Our team will supply the text"
+        ]
+      }
+    },
+    {
+      "id": "SH-D6",
+      "attempts": [
+        {
+          "ms": 1951,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Create a website for our chess club",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D6",
+                  "quote": "Create a website for our chess club."
+                }
+              ],
+              "id": "finding-531c29da-c97e-46b3-852e-01cd34625b68",
+              "evidence": [
+                {
+                  "sourceId": "SH-D6",
+                  "quote": "Create a website for our chess club.",
+                  "start": 0,
+                  "end": 36
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "hosting",
+              "decisionKey": "hosting.arranger",
+              "category": "responsibility",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "You arrange hosting",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D6",
+                  "quote": "You arrange hosting."
+                }
+              ],
+              "id": "finding-980bd5ec-8f83-4e8c-93da-4de2a40af3e6",
+              "evidence": [
+                {
+                  "sourceId": "SH-D6",
+                  "quote": "You arrange hosting.",
+                  "start": 37,
+                  "end": 57
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "hosting",
+              "decisionKey": "hosting.payer",
+              "category": "responsibility",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "We pay for hosting",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D6",
+                  "quote": "We pay for hosting."
+                }
+              ],
+              "id": "finding-c69e78fe-6de2-4b8b-b148-31bf7d0ee2e8",
+              "evidence": [
+                {
+                  "sourceId": "SH-D6",
+                  "quote": "We pay for hosting.",
+                  "start": 58,
+                  "end": 77
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "media",
+              "decisionKey": "media.provider",
+              "category": "responsibility",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "I will send the photos",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D6",
+                  "quote": "I will send the photos."
+                }
+              ],
+              "id": "finding-a8926831-4664-42d5-ad0c-83dd71098a7b",
+              "evidence": [
+                {
+                  "sourceId": "SH-D6",
+                  "quote": "I will send the photos.",
+                  "start": 78,
+                  "end": 101
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 4,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Create a website for our chess club",
+          "You arrange hosting",
+          "We pay for hosting",
+          "I will send the photos"
+        ]
+      }
+    },
+    {
+      "id": "SH-D7",
+      "attempts": [
+        {
+          "ms": 1641,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Build a florist website.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D7",
+                  "quote": "Build a florist website."
+                }
+              ],
+              "id": "finding-14687229-5fae-46fe-83f9-6cd085890b0a",
+              "evidence": [
+                {
+                  "sourceId": "SH-D7",
+                  "quote": "Build a florist website.",
+                  "start": 0,
+                  "end": 24
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.list",
+              "entityKey": "gallery",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Add a gallery.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D7",
+                  "quote": "Add a gallery."
+                }
+              ],
+              "id": "finding-315b3371-73d3-4de5-8120-9f676b707647",
+              "evidence": [
+                {
+                  "sourceId": "SH-D7",
+                  "quote": "Add a gallery.",
+                  "start": 25,
+                  "end": 39
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "shopping-cart",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "excluded",
+              "description": "No shopping cart.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D7",
+                  "quote": "No shopping cart."
+                }
+              ],
+              "id": "finding-c170a08b-8fba-4754-acfa-387321975084",
+              "evidence": [
+                {
+                  "sourceId": "SH-D7",
+                  "quote": "No shopping cart.",
+                  "start": 40,
+                  "end": 57
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "newsletter",
+              "category": "feature",
+              "status": "unclear",
+              "qualifier": "optional",
+              "description": "A newsletter might be nice later.",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D7",
+                  "quote": "A newsletter might be nice later."
+                }
+              ],
+              "id": "finding-3016370a-791c-405f-911f-d0aa4ee998b9",
+              "evidence": [
+                {
+                  "sourceId": "SH-D7",
+                  "quote": "A newsletter might be nice later.",
+                  "start": 58,
+                  "end": 91
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 4,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Build a florist website.",
+          "Add a gallery.",
+          "No shopping cart."
+        ]
+      }
+    },
+    {
+      "id": "SH-D8",
+      "attempts": [
+        {
+          "ms": 1984,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Build a podcast website",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D8",
+                  "quote": "We need a podcast website"
+                }
+              ],
+              "id": "finding-d372547a-a847-4982-aa65-bc5e2ffefb58",
+              "evidence": [
+                {
+                  "sourceId": "SH-D8",
+                  "quote": "We need a podcast website",
+                  "start": 0,
+                  "end": 25
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.list",
+              "entityKey": "episode-search",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Include episode search",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D8",
+                  "quote": "Include episode search"
+                }
+              ],
+              "id": "finding-76b03d01-7bf9-4548-8792-36ba43cd1579",
+              "evidence": [
+                {
+                  "sourceId": "SH-D8",
+                  "quote": "Include episode search",
+                  "start": 27,
+                  "end": 49
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "transcripts",
+              "category": "feature",
+              "status": "unclear",
+              "qualifier": "conditional",
+              "description": "Add transcripts only if we get permission",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D8",
+                  "quote": "Add transcripts only if we get permission"
+                }
+              ],
+              "id": "finding-2488ebec-478e-4b42-b17c-900a6e925575",
+              "evidence": [
+                {
+                  "sourceId": "SH-D8",
+                  "quote": "Add transcripts only if we get permission",
+                  "start": 51,
+                  "end": 92
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "comments",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "excluded",
+              "description": "Do not add comments",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D8",
+                  "quote": "Do not add comments"
+                }
+              ],
+              "id": "finding-ea79b939-e270-41ff-9713-180a4bf81032",
+              "evidence": [
+                {
+                  "sourceId": "SH-D8",
+                  "quote": "Do not add comments",
+                  "start": 94,
+                  "end": 113
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 4,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Build a podcast website",
+          "Include episode search",
+          "Do not add comments"
+        ]
+      }
+    },
+    {
+      "id": "SH-D9",
+      "attempts": [
+        {
+          "ms": 1870,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Create a website for our orchestra",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D9",
+                  "quote": "Create a website for our orchestra."
+                }
+              ],
+              "id": "finding-ea98c317-d07e-422b-a74d-ad3a6e0c761a",
+              "evidence": [
+                {
+                  "sourceId": "SH-D9",
+                  "quote": "Create a website for our orchestra.",
+                  "start": 0,
+                  "end": 35
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "pages",
+              "decisionKey": "pages.list",
+              "category": "deliverable",
+              "status": "unclear",
+              "qualifier": "requested",
+              "description": "Four pages",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D9",
+                  "quote": "I want four pages."
+                }
+              ],
+              "id": "finding-d02cecb3-488a-4a88-8981-0829359b9486",
+              "evidence": [
+                {
+                  "sourceId": "SH-D9",
+                  "quote": "I want four pages.",
+                  "start": 36,
+                  "end": 54
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "pages",
+              "decisionKey": "pages.list",
+              "category": "deliverable",
+              "status": "unclear",
+              "qualifier": "requested",
+              "description": "Six pages",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D9",
+                  "quote": "My partner wants six pages."
+                }
+              ],
+              "id": "finding-a58dc773-a5ec-410e-8ba7-97af3fb139d1",
+              "evidence": [
+                {
+                  "sourceId": "SH-D9",
+                  "quote": "My partner wants six pages.",
+                  "start": 55,
+                  "end": 82
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 3,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Create a website for our orchestra"
+        ]
+      }
+    },
+    {
+      "id": "SH-D10",
+      "attempts": [
+        {
+          "ms": 1758,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Build a website for our camp",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D10",
+                  "quote": "Build a website for our camp."
+                }
+              ],
+              "id": "finding-3012fc92-f1fa-48bc-addb-1a40ad4ea51d",
+              "evidence": [
+                {
+                  "sourceId": "SH-D10",
+                  "quote": "Build a website for our camp.",
+                  "start": 0,
+                  "end": 29
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "timeline",
+              "decisionKey": "timeline.launchDate",
+              "category": "date",
+              "status": "unclear",
+              "qualifier": "unknown",
+              "description": "Launch on 7 June 2027",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D10",
+                  "quote": "Launch on 7 June 2027."
+                }
+              ],
+              "id": "finding-dad29f37-17bf-453d-ba97-66800b7f4ef6",
+              "evidence": [
+                {
+                  "sourceId": "SH-D10",
+                  "quote": "Launch on 7 June 2027.",
+                  "start": 30,
+                  "end": 52
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            },
+            {
+              "topic": "timeline",
+              "decisionKey": "timeline.launchDate",
+              "category": "date",
+              "status": "unclear",
+              "qualifier": "unknown",
+              "description": "Launch on 15 June 2027",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D10",
+                  "quote": "The director says launch on 15 June 2027."
+                }
+              ],
+              "id": "finding-fc49d487-dd85-4f61-9d60-b36ed632ad39",
+              "evidence": [
+                {
+                  "sourceId": "SH-D10",
+                  "quote": "The director says launch on 15 June 2027.",
+                  "start": 53,
+                  "end": 94
+                }
+              ],
+              "notes": [
+                "Inclusion or meaning still needs confirmation."
+              ],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 3,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [
+          "Launch on 7 June 2027",
+          "launch on 15 June 2027"
+        ],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Build a website for our camp"
+        ]
+      }
+    },
+    {
+      "id": "SH-D11",
+      "attempts": [
+        {
+          "ms": 2596,
+          "ok": false,
+          "code": "ai_failed"
+        }
+      ],
+      "response": {
+        "ok": false,
+        "code": "ai_failed",
+        "message": "Analysis could not be completed. Please check the server configuration or try again."
+      }
+    },
+    {
+      "id": "SH-D12",
+      "attempts": [
+        {
+          "ms": 1309,
+          "ok": false,
+          "code": "ai_failed"
+        }
+      ],
+      "response": {
+        "ok": false,
+        "code": "ai_failed",
+        "message": "Analysis could not be completed. Please check the server configuration or try again."
+      }
+    },
+    {
+      "id": "SH-D13",
+      "attempts": [
+        {
+          "ms": 2953,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Build a website for my tailor shop",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D13",
+                  "quote": "Build a website for my tailor shop."
+                }
+              ],
+              "id": "finding-d271750e-8e57-47db-8b7b-f224521ffa2a",
+              "evidence": [
+                {
+                  "sourceId": "SH-D13",
+                  "quote": "Build a website for my tailor shop.",
+                  "start": 0,
+                  "end": 35
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 1,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Build a website for my tailor shop"
+        ]
+      }
+    },
+    {
+      "id": "SH-D14",
+      "attempts": [
+        {
+          "ms": 1386,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Website for our art fair",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D14",
+                  "quote": "We need a website for our art fair."
+                }
+              ],
+              "id": "finding-37963da7-761b-405d-ad2c-db04590131d5",
+              "evidence": [
+                {
+                  "sourceId": "SH-D14",
+                  "quote": "We need a website for our art fair.",
+                  "start": 0,
+                  "end": 35
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "login",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "excluded",
+              "description": "No login",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D14",
+                  "quote": "No login."
+                }
+              ],
+              "id": "finding-1f8261a4-ef9b-45f3-b62a-2b52c6139bb4",
+              "evidence": [
+                {
+                  "sourceId": "SH-D14",
+                  "quote": "No login.",
+                  "start": 36,
+                  "end": 45
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 2,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Website for our art fair",
+          "No login"
+        ]
+      }
+    },
+    {
+      "id": "SH-D15",
+      "attempts": [
+        {
+          "ms": 2068,
+          "ok": true
+        }
+      ],
+      "response": {
+        "ok": true,
+        "result": {
+          "mode": "ai",
+          "findings": [
+            {
+              "topic": "project",
+              "decisionKey": "project.purpose",
+              "category": "deliverable",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Create a website for a dog walking business",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D15",
+                  "quote": "Create a website for my dog walking business"
+                }
+              ],
+              "id": "finding-74b222cd-21d0-4f53-a4cf-e25a9469db10",
+              "evidence": [
+                {
+                  "sourceId": "SH-D15",
+                  "quote": "Create a website for my dog walking business",
+                  "start": 0,
+                  "end": 44
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            },
+            {
+              "topic": "features",
+              "decisionKey": "features.inclusion",
+              "entityKey": "photo-gallery",
+              "category": "feature",
+              "status": "confirmed",
+              "qualifier": "requested",
+              "description": "Add a photo gallery",
+              "evidenceRefs": [
+                {
+                  "sourceId": "SH-D15",
+                  "quote": "Add a photo gallery"
+                }
+              ],
+              "id": "finding-64f369a5-e182-4ce0-9aee-3c6088f34d0f",
+              "evidence": [
+                {
+                  "sourceId": "SH-D15",
+                  "quote": "Add a photo gallery",
+                  "start": 46,
+                  "end": 65
+                }
+              ],
+              "notes": [],
+              "origin": "extracted"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "checks": {
+        "evidenceTotal": 2,
+        "evidenceBad": 0,
+        "possibleMisses": [],
+        "possibleQualifierErrors": [],
+        "possibleChecklistLeaks": [],
+        "confirmedToReview": [
+          "Create a website for a dog walking business",
+          "Add a photo gallery"
+        ]
+      }
+    }
+  ]
+}

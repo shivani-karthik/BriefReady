@@ -1,0 +1,108 @@
+{
+  "expectedColumns": [
+    "item",
+    "status",
+    "qualifier",
+    "evidence"
+  ],
+  "cases": [
+    {
+      "id": "SH-D11",
+      "category": "hinglish",
+      "message": "Meri bakery ke liye website chahiye. Menu dikhana hai. Online payment nahi chahiye.",
+      "expected": [
+        [
+          "Meri bakery ke liye website chahiye",
+          "confirmed",
+          "requested",
+          "Meri bakery ke liye website chahiye"
+        ],
+        [
+          "Menu dikhana hai",
+          "confirmed",
+          "requested",
+          "Menu dikhana hai"
+        ],
+        [
+          "Online payment nahi chahiye",
+          "confirmed",
+          "excluded",
+          "Online payment nahi chahiye"
+        ]
+      ],
+      "open": [
+        "project.audience",
+        "pages.list",
+        "timeline.launchDate",
+        "budget.amount",
+        "budget.currency",
+        "content.provider",
+        "content.date",
+        "media.provider",
+        "media.date",
+        "design.direction",
+        "acceptance.criteria",
+        "hosting.arranger",
+        "hosting.payer",
+        "domain.arranger",
+        "domain.payer",
+        "features.behaviour"
+      ],
+      "traps": [
+        "No online payments"
+      ]
+    },
+    {
+      "id": "SH-D12",
+      "category": "hinglish",
+      "message": "Dance academy ki website bana do. Photos main bhejungi. Blog shayad baad mein. Jaldi chahiye.",
+      "expected": [
+        [
+          "Dance academy ki website bana do",
+          "confirmed",
+          "requested",
+          "Dance academy ki website bana do"
+        ],
+        [
+          "Photos main bhejungi",
+          "confirmed",
+          "requested",
+          "Photos main bhejungi"
+        ],
+        [
+          "Blog shayad baad mein",
+          "unclear",
+          "optional",
+          "Blog shayad baad mein"
+        ],
+        [
+          "Jaldi chahiye",
+          "unclear",
+          "requested",
+          "Jaldi chahiye"
+        ]
+      ],
+      "open": [
+        "project.audience",
+        "pages.list",
+        "timeline.launchDate",
+        "budget.amount",
+        "budget.currency",
+        "content.provider",
+        "content.date",
+        "media.date",
+        "design.direction",
+        "acceptance.criteria",
+        "hosting.arranger",
+        "hosting.payer",
+        "domain.arranger",
+        "domain.payer",
+        "features.list",
+        "features.inclusion"
+      ],
+      "traps": [
+        "No blog or invented deadline"
+      ]
+    }
+  ]
+}
