@@ -1,58 +1,196 @@
 # BriefReady
 
-Paste a client's project request and get an editable draft brief. Findings are labelled Confirmed or Unclear with the client's exact words quoted, excluded, optional and conditional wording is kept separate, and missing decisions stay "To be confirmed".
+**Team BrainNotFound | CodeEncoders Hackathon 2026**
 
-Team BrainNotFound: Shivani Karthik, Srinika Warrier 
+[Try BriefReady](https://briefready-silk-two.vercel.app/)
 
-Live: https://briefready-silk-two.vercel.app/
+## About the project
 
-## What works
-- Paste one request and keep its original wording on screen
-- Gemini review with code-checked quotes, status, and qualifier
-- Conflict flags, open decisions, and client questions
-- Editable brief and checklist, with every edit labelled and the label included in copied text
-- Copy with a manual-copy fallback, and recovery from analysis errors
+“Build me a modern website quickly.”
 
-## Not built yet
-Client-reply analysis, Scope Guard, approved versions, and export/import.
+Requests like this are common, but they leave plenty of room for misunderstanding. How many pages does the client need? Who provides the content? What does quickly mean?
 
-## Run it locally
-Requires Node 22 or newer.
+BriefReady helps freelancers and small teams turn informal client messages into editable project briefs. It separates what the client has confirmed from what still needs clarification.
 
-    npm ci
-    npm run dev
+## Features
 
-Create `.env.local` with your own values (never commit it):
+- Analyse project requests in English and Hinglish.
+- Display the original request alongside the review.
+- Separate confirmed requirements, unclear wording and missing decisions.
+- Verify supporting quotes against the original message.
+- Flag potential conflicts and vague requirements.
+- Preserve exclusions, optional features and conditional requests.
+- Generate an editable project brief and deliverables checklist.
+- Suggest up to five prioritised questions for the client.
+- Label user edits separately from client-confirmed requirements.
+- Copy the brief, checklist and questions individually.
+- Provide a manual copying option when clipboard access is blocked.
+- Explain why unsupported findings were rejected.
+- Support desktop and mobile screens.
 
-    GEMINI_API_KEY=your-key
-    GEMINI_MODEL=gemini-3.5-flash-lite
+## How it works
 
-## Checks
-    npm test            unit tests
-    npm run test:e2e    browser tests (the analysis response is faked)
-    npm run build
+1. Paste a client request and select **Create draft**.
+2. Review the extracted requirements alongside their original quotes.
+3. Check unclear wording, potential conflicts and missing decisions.
+4. Edit the generated brief and checklist.
+5. Copy the brief and send the suggested questions to the client.
 
-## Evaluation
-Synthetic, team-written cases are in `evals/`, results in `evals/results/`.
+For example, “I'll send the photos later” confirms who will provide the photos. The delivery date remains **To be confirmed**.
 
-    node evals/run.mjs <cases.json> <results.json> <model-name>
-    npx tsx evals/page-checks.ts <cases.json> <results.json>
+## Technology stack
 
-The first needs the app running (or EVAL_URL set to a deployed /api/analyse). The second replays saved results through the app's own logic and makes no AI calls.
+| Technology | Purpose |
+|---|---|
+| Next.js | Application framework and API routes |
+| React | User interface |
+| TypeScript | Application logic and type safety |
+| Tailwind CSS and CSS | Styling and responsive layouts |
+| Google Gemini | Requirement extraction |
+| Zod | Data structure validation |
+| Vitest | Unit testing |
+| Playwright | Browser workflow testing |
+| JSON | Synthetic evaluation cases and results |
+| GitHub | Version control and collaboration |
+| Vercel | Hosting and deployment |
 
-## Layout
-- `app/`: main page and `/api/analyse`
-- `lib/analysis/`: Gemini call, quote and qualifier checks, conflicts, open decisions
-- `lib/brief/`: brief builder and reply proposals
-- `lib/contract.ts`, `lib/slots.ts`, `lib/state.ts`: shared data shapes, decision list, state
-- `components/`: screens
-- `tests/`, `e2e/`: tests
+## Technical approach
 
-## Limits
-- A valid quote can still be misread; users review the meaning.
-- Model answers vary between runs, and analysis occasionally fails and needs a retry.
-- Conflict detection is a heuristic and misses some conflicts.
-- Work lives in the browser tab and is lost on refresh.
-- Text is sent to Google Gemini. Use synthetic or cleaned requests.
-- Thirty synthetic cases do not show general reliability or real-user results.
+The browser sends the request to a server-side API route, which uses Google Gemini to extract structured requirements.
 
+Each finding passes through a validation process. Zod checks the response structure, while the application verifies supporting quotes against the original message and checks qualifiers.
+
+The application then identifies open decisions, detects potential conflicts and generates the brief, checklist and client questions.
+
+Only confirmed, requested deliverables and features are included in the checklist. Unresolved details remain marked as "To be confirmed".
+
+## Running locally
+
+### Prerequisites
+
+- Node.js 24 recommended
+- npm
+- Google Gemini API key
+
+### Installation
+
+Clone the repository and install dependencies.
+
+```bash
+git clone https://github.com/shivani-karthik/BriefReady.git
+cd BriefReady
+npm ci
+```
+
+Create a `.env.local` file in the project root.
+
+```dotenv
+GEMINI_API_KEY=your_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+Start the development server.
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000 in your browser.
+
+## Testing
+
+Run unit tests.
+
+```bash
+npm test
+```
+
+Install Chromium and run browser tests.
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+Create a production build.
+
+```bash
+npm run build
+```
+
+The browser tests use simulated analysis responses to check the interface, editing, copying and clipboard fallback. Live model behaviour was evaluated separately.
+
+## Evaluation and results
+
+We prepared 30 distinct synthetic project requests covering six categories.
+
+| Category | Cases |
+|---|---:|
+| Vague requests | 5 |
+| Clear requirements | 5 |
+| Exclusions, optional and conditional requirements | 5 |
+| Conflicting requirements | 5 |
+| Hinglish requests | 5 |
+| Misleading instructions | 5 |
+| **Total** | **30** |
+
+Twenty cases were used during development. The remaining ten were kept separate for evaluation and run twice against the frozen version at commit `90dd288`.
+
+### Held-out evaluation
+
+| Measure | Run 1 | Run 2 |
+|---|---:|---:|
+| Requests completed | 10/10 | 10/10 |
+| Retained quotes matching the source | 52/52 | 50/50 |
+| Findings rejected during validation | 1 | 0 |
+| Excluded, optional or conditional items entering the checklist | 0 | 0 |
+
+The evaluation also revealed limitations. Some budget and content-ownership conflicts were missed, and a few clarification questions were incomplete. One finding was rejected because its supporting quote contained an ellipsis that was absent from the original message.
+
+These results describe our internal synthetic evaluation. Matching quotes alone does not establish overall accuracy.
+
+### Evaluation files
+
+- [Development cases – Shivani](evals/dev-shivani.json)
+- [Development cases – Srinika](evals/dev-srinika.json)
+- [Held-out cases](evals/heldout-srinika.json)
+- [Evaluation results](evals/results/)
+- [Page-level checks](evals/page-checks.ts)
+
+To run development cases with the local server running:
+
+```bash
+node evals/run.mjs evals/dev-shivani.json evals/results/local-run.json gemini-3.5-flash-lite
+```
+
+To replay saved evaluation results without making additional model calls:
+
+```bash
+npx tsx evals/page-checks.ts evals/heldout-srinika.json evals/results/heldout-run1.json evals/results/heldout-run2.json
+```
+
+## Project structure
+
+```text
+app/                 Main interface and API routes
+components/          Review, editing and copy controls
+lib/analysis/        Extraction, validation and conflict detection
+lib/brief/           Brief and checklist generation
+lib/contract.ts      Shared data structures
+lib/slots.ts         Project decision definitions
+lib/state.ts         Application state management
+tests/               Unit tests
+e2e/                 Browser tests
+evals/               Synthetic cases and evaluation scripts
+evals/results/       Saved evaluation results
+```
+
+## Privacy and limitations
+
+- The Gemini API key is kept on the server.
+- Requests are sent to Google Gemini for analysis. Users should remove confidential information before submitting.
+- No account or application database is required.
+- Unsaved work is lost when the page is refreshed.
+- Model responses may vary between runs.
+- Conflict detection can miss disagreements.
+- Users should review the generated brief before sharing it with a client.
