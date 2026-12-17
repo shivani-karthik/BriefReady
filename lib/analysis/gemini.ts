@@ -267,7 +267,15 @@ Additional rules for Scope Guard:
 - Never repeat unchanged baseline requirements.
 - Every evidence reference must use the new message's source ID.
 - Never use previous findings as evidence for a new change.
-- Reuse existing decision keys and feature entity keys when appropriate.
+- Before assigning an entityKey, inspect all baseline feature entity keys.
+- Reuse the exact existing entityKey when the new message refers to the same feature, including renamed, reworded or reversed requirements.
+- Preserve existing entity keys even when the requested qualifier changes from excluded to requested or vice versa.
+- Prefer an existing matching key over generating a synonym.
+- Preserve meaningful distinctions between related but different features.
+- If a narrower request may conflict with a broader exclusion, preserve its specific meaning and do not assume the entire exclusion has been reversed.
+- Never merge unrelated features merely because they share a word.
+- Create a new entityKey only when no existing key accurately represents the requirement.
+- Use short, readable, lowercase hyphen-separated entity keys.
 - Separate additions and removals into individual findings.
 - Explicit additions use qualifier requested.
 - Explicit removals use qualifier excluded.
@@ -350,3 +358,4 @@ export async function analyseChange(
     rejected: validated.rejected,
   };
 }
+
