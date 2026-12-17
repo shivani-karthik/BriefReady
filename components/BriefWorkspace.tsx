@@ -28,7 +28,7 @@ export default function BriefWorkspace({ state, derived, dispatch }: PanelProps)
   return (
     <section className="br-brief-workspace space-y-6">
       <h2 className="text-2xl font-semibold">Draft brief</h2>
-      <p className="text-sm">Copy your brief before leaving. Your work isn’t saved after a refresh.</p>
+      <p className="text-sm">Your draft stays in this tab if you refresh, but is lost when you close it.</p>
 
       {brief.sections.map((section) => (
         <div key={section.title} className="br-brief-section">

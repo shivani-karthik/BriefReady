@@ -1,15 +1,19 @@
 "use client";
-
+import ClarifyPanel from "../components/ClarifyPanel";
+import { generateQuestions } from "../lib/analysis/questions";
 import { detectConflicts } from "../lib/analysis/conflicts";
-
+import { usePersistence } from "../lib/persist";
 import { useReducer, useState, type FormEvent } from "react";
 import RejectedItems from "../components/RejectedItems";
 import BriefWorkspace from "../components/BriefWorkspace";
 import { analyse } from "../lib/api";
 import { LIMITS, type Source } from "../lib/contract";
-import { activeFindings, initialState, reducer } from "../lib/state";
+import { activeFindings, initialState,visibleFindings, reducer } from "../lib/state";
 import { deriveDecisions } from "../lib/analysis/deriveDecisions";
 import DecisionPanel from "../components/DecisionPanel";
+import ApprovalPanel from "../components/ApprovalPanel";
+import ProjectFilePanel from "../components/ProjectFilePanel";
+import ConflictPanel from "../components/ConflictPanel";
 
 const panel = "br-panel";
 const button =
@@ -20,10 +24,10 @@ export default function Home() {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-
+  const storageWarning = usePersistence(state, dispatch, setText);
   const tooLong = text.length > LIMITS.messageChars;
   const hasResult = state.sources.length > 0;
-  const conflicts = detectConflicts(activeFindings(state));
+  const conflicts = detectConflicts(visibleFindings(state));
   const conflictedIds = new Set(conflicts.flatMap((c) => c.findingIds));
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -168,7 +172,8 @@ export default function Home() {
         </div>
 
         <p role="status" aria-live="polite" className={message ? "br-message" : "br-empty-status"}>{message}</p>
-
+        {storageWarning && <p role="alert" className="br-message">{storageWarning}</p>}
+        <ProjectFilePanel state={state} dispatch={dispatch} onImport={setText} />
         {hasResult && (
           <fieldset disabled={busy} className="br-results">
             <legend className="sr-only">Analysis results</legend>
@@ -195,7 +200,7 @@ export default function Home() {
                   </div>
                 )}
                 <div className="br-finding-list">
-                  {state.findings.map((finding) => {
+                  {activeFindings(state).map((finding) => {
                     const conflicting = conflictedIds.has(finding.id);
                     const excluded = finding.qualifier === "excluded";
                     const tone = conflicting ? "conflict" : finding.status === "unclear" ? "unclear" : excluded ? "excluded" : "confirmed";
@@ -213,6 +218,21 @@ export default function Home() {
                           <blockquote key={`${finding.id}-${index}`} className="br-quote">“{evidence.quote}”</blockquote>
                         ))}
                         {finding.notes.map((note, index) => <p key={index} className="br-finding-note">{note}</p>)}
+                        <label className="block text-sm">
+                          Qualifier{" "}
+                          <select value={finding.qualifier}
+                            onChange={(e) => dispatch({ type: "setQualifier", id: finding.id, qualifier: e.target.value as typeof finding.qualifier })}>
+                            {finding.qualifier === "unknown" && <option value="unknown">unknown</option>}
+                            {["requested", "optional", "conditional", "excluded"].map((q) => <option key={q} value={q}>{q}</option>)}
+                          </select>
+                        </label>
+                        {finding.id in state.overrides && (
+                          <p className="text-sm">
+                              Changed by you.{" "}
+                              <button type="button" className="br-button br-button-small"
+                                onClick={() => dispatch({ type: "setQualifier", id: finding.id, qualifier: null })}>Undo</button>
+                          </p>
+                        )}
                       </article>
                     );
                   })}
@@ -227,9 +247,22 @@ export default function Home() {
               <BriefWorkspace key={state.sources[0].id} state={state} dispatch={dispatch}
                 derived={{ openDecisions: deriveDecisions(state), conflicts }} />
             </div>
+            <ConflictPanel state={state} dispatch={dispatch} />
             <div className={`${panel} br-decisions-panel`}>
               <p className="br-panel-kicker"><span className="br-step-number">04</span> Questions for the client</p>
               <DecisionPanel key={state.sources[0].id} decisions={deriveDecisions(state)} />
+            </div>
+            <div className={panel}>
+              <ClarifyPanel
+                key={state.sources[0].id}
+                state={state}
+                dispatch={dispatch}
+                questions={generateQuestions(deriveDecisions(state))}
+                analyse={analyse}
+              />
+            </div>
+            <div className={panel}>
+              <ApprovalPanel key={state.sources[0].id} state={state} dispatch={dispatch} />
             </div>
           </fieldset>
         )}
