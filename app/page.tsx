@@ -1,5 +1,6 @@
 "use client";
-
+import ClarifyPanel from "../components/ClarifyPanel";
+import { generateQuestions } from "../lib/analysis/questions";
 import { detectConflicts } from "../lib/analysis/conflicts";
 
 import { useReducer, useState, type FormEvent } from "react";
@@ -195,7 +196,7 @@ export default function Home() {
                   </div>
                 )}
                 <div className="br-finding-list">
-                  {state.findings.map((finding) => {
+                  {activeFindings(state).map((finding) => {
                     const conflicting = conflictedIds.has(finding.id);
                     const excluded = finding.qualifier === "excluded";
                     const tone = conflicting ? "conflict" : finding.status === "unclear" ? "unclear" : excluded ? "excluded" : "confirmed";
@@ -230,6 +231,15 @@ export default function Home() {
             <div className={`${panel} br-decisions-panel`}>
               <p className="br-panel-kicker"><span className="br-step-number">04</span> Questions for the client</p>
               <DecisionPanel key={state.sources[0].id} decisions={deriveDecisions(state)} />
+            </div>
+            <div className={panel}>
+              <ClarifyPanel
+                key={state.sources[0].id}
+                state={state}
+                dispatch={dispatch}
+                questions={generateQuestions(deriveDecisions(state))}
+                analyse={analyse}
+              />
             </div>
           </fieldset>
         )}
