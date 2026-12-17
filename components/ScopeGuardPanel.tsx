@@ -63,7 +63,14 @@ export default function ScopeGuardPanel({ state, dispatch, analyse }: Props) {
           <p>Now: {c.after?.description} (client wrote: {c.evidence.map((e) => `"${e.quote}"`).join(", ")})</p>
           {c.review === "pending" ? (
             <p>
-              <button type="button" className="br-button br-button-small" onClick={() => dispatch({ type: "reviewChange", id: c.id, accept: true })}>Accept into draft</button>{" "}
+              {c.reason.startsWith("May conflict") ? (
+                <>
+                  <button type="button" className="br-button br-button-small" onClick={() => dispatch({ type: "reviewChange", id: c.id, accept: true })}>Add and remove the exclusion</button>{" "}
+                  <button type="button" className="br-button br-button-small" onClick={() => dispatch({ type: "reviewChange", id: c.id, accept: true, keepOld: true })}>Add and keep the exclusion</button>
+                </>
+              ) : (
+                <button type="button" className="br-button br-button-small" onClick={() => dispatch({ type: "reviewChange", id: c.id, accept: true })}>Accept into draft</button>
+              )}{" "}
               <button type="button" className="br-button br-button-small" onClick={() => dispatch({ type: "reviewChange", id: c.id, accept: false })}>Reject</button>
             </p>
           ) : <p>{c.review}</p>}

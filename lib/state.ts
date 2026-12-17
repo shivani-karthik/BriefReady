@@ -36,7 +36,7 @@ export type Action =
   | { type: "chooseConflict"; choice: ConflictChoice }
   | { type: "undoConflict"; id: string }
   | { type: "changesAnalysed"; source: Source; changes: ChangeProposal[] }
-  | { type: "reviewChange"; id: string; accept: boolean }
+  | { type: "reviewChange"; id: string; accept: boolean; keepOld?: boolean }
   | { type: "reset" };
 
 // Keeps the same question about two features separate, e.g. "features.behaviour:blog".
@@ -119,7 +119,8 @@ export function reducer(state: State, action: Action): State {
       const changes = state.changes.map((c) =>
         c.id === change.id ? { ...c, review: action.accept ? ("accepted" as const) : ("rejected" as const) } : c);
       if (!action.accept || !change.after) return { ...state, changes };
-      return { ...state, changes, findings: [...state.findings, change.after], hiddenIds: [...state.hiddenIds, ...change.before] };
+      const hiddenIds = action.keepOld ? state.hiddenIds : [...state.hiddenIds, ...change.before];
+      return { ...state, changes, findings: [...state.findings, change.after], hiddenIds };
     }
     case "reset":
       return initialState;
