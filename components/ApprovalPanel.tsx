@@ -25,7 +25,7 @@ export default function ApprovalPanel({ state, dispatch }: { state: State; dispa
         edits: state.edits,
         openDecisionIds: openDecisions.filter((d) => d.relevant && !d.dismissed).map((d) => decisionId(d.key, d.entityKey)),
         overrides: state.overrides,
-        conflictChoices: [],
+        conflictChoices: state.conflictChoices,
       },
     });
     setApprovedBy("");

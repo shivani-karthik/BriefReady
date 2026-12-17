@@ -13,6 +13,7 @@ import { deriveDecisions } from "../lib/analysis/deriveDecisions";
 import DecisionPanel from "../components/DecisionPanel";
 import ApprovalPanel from "../components/ApprovalPanel";
 import ProjectFilePanel from "../components/ProjectFilePanel";
+import ConflictPanel from "../components/ConflictPanel";
 
 const panel = "br-panel";
 const button =
@@ -246,6 +247,7 @@ export default function Home() {
               <BriefWorkspace key={state.sources[0].id} state={state} dispatch={dispatch}
                 derived={{ openDecisions: deriveDecisions(state), conflicts }} />
             </div>
+            <ConflictPanel state={state} dispatch={dispatch} />
             <div className={`${panel} br-decisions-panel`}>
               <p className="br-panel-kicker"><span className="br-step-number">04</span> Questions for the client</p>
               <DecisionPanel key={state.sources[0].id} decisions={deriveDecisions(state)} />

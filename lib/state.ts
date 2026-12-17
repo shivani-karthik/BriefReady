@@ -1,5 +1,5 @@
 // One shared state for all panels (handbook page 4). Screens ask before discarding work.
-import type { AnalysisResult, Edit, Finding, Proposal, Question, Source,Version } from "./contract";
+import type { AnalysisResult, Edit,ConflictChoice, Finding, Proposal, Question, Source,Version } from "./contract";
 
 export type State = {
   sources: Source[];
@@ -14,11 +14,12 @@ export type State = {
   proposals: Proposal[];
   questionsSent: Question[];
   overrides: Record<string, Finding["qualifier"]>;
+  conflictChoices: ConflictChoice[];
 };
 
 export const initialState: State = {
   sources: [], mode: null, findings: [], hiddenIds: [], dismissedDecisionKeys: [],
-  rejected: [], edits: [], orphanedEdits: [], proposals: [], questionsSent: [],overrides: {},versions: [],
+  rejected: [], edits: [], conflictChoices: [], orphanedEdits: [], proposals: [], questionsSent: [], overrides: {}, versions: [],
 };
 
 export type Action =
@@ -31,6 +32,8 @@ export type Action =
   | { type: "setQualifier"; id: string; qualifier: Finding["qualifier"] | null }
   | { type: "restore"; state: State }
   | { type: "approve"; version: Omit<Version, "number"> }
+  | { type: "chooseConflict"; choice: ConflictChoice }
+  | { type: "undoConflict"; id: string }
   | { type: "reset" };
 
 // Keeps the same question about two features separate, e.g. "features.behaviour:blog".
@@ -90,6 +93,21 @@ export function reducer(state: State, action: Action): State {
       return action.state;
     case "approve":
       return { ...state, versions: [...state.versions, { ...action.version, number: state.versions.length + 1 }] };
+        case "chooseConflict": {
+      const c = action.choice;
+      if (state.conflictChoices.some((x) => x.id === c.id)) return state;
+      const others = c.findingIds.filter((id) => id !== c.chosenId);
+      return { ...state, conflictChoices: [...state.conflictChoices, c], hiddenIds: [...state.hiddenIds, ...others] };
+    }
+    case "undoConflict": {
+      const c = state.conflictChoices.find((x) => x.id === action.id);
+      if (!c) return state;
+      return {
+        ...state,
+        conflictChoices: state.conflictChoices.filter((x) => x.id !== c.id),
+        hiddenIds: state.hiddenIds.filter((id) => id === c.chosenId || !c.findingIds.includes(id)),
+      };
+    }
     case "reset":
       return initialState;
   }

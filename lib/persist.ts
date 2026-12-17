@@ -16,6 +16,7 @@ export const SavedSchema = z.object({
   rejected: z.array(z.object({ entry: z.unknown(), reason: z.string() })),
   edits: z.array(edit),
   orphanedEdits: z.array(edit),
+  conflictChoices: z.array(z.any()).default([]),
   proposals: z.array(z.object({
     id: z.string(), finding: FindingSchema, beforeIds: z.array(z.string()),
     type: z.enum(["fills_missing", "resolves_unclear", "adds", "conflicts"]), replaceIds: z.array(z.string()),
