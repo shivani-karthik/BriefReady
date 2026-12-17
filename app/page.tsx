@@ -12,6 +12,7 @@ import { activeFindings, initialState,visibleFindings, reducer } from "../lib/st
 import { deriveDecisions } from "../lib/analysis/deriveDecisions";
 import DecisionPanel from "../components/DecisionPanel";
 import ApprovalPanel from "../components/ApprovalPanel";
+import ProjectFilePanel from "../components/ProjectFilePanel";
 
 const panel = "br-panel";
 const button =
@@ -171,6 +172,7 @@ export default function Home() {
 
         <p role="status" aria-live="polite" className={message ? "br-message" : "br-empty-status"}>{message}</p>
         {storageWarning && <p role="alert" className="br-message">{storageWarning}</p>}
+        <ProjectFilePanel state={state} dispatch={dispatch} onImport={setText} />
         {hasResult && (
           <fieldset disabled={busy} className="br-results">
             <legend className="sr-only">Analysis results</legend>
