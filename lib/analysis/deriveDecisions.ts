@@ -1,7 +1,7 @@
 import { detectConflicts } from "./conflicts";
 import type { Finding, OpenDecision } from "../contract";
 import { DECISIONS } from "../slots";
-import { activeFindings, decisionId, type State } from "../state";
+import { activeFindings,visibleFindings, decisionId, type State } from "../state";
 
 function settled(finding: Finding) {
   return (
@@ -15,7 +15,7 @@ export function deriveDecisions(state: State): OpenDecision[] {
 
   const findings = activeFindings(state);
   const open: OpenDecision[] = [];
-  const conflicted = new Set(detectConflicts(findings).flatMap((c) => c.findingIds));
+  const conflicted = new Set(detectConflicts(visibleFindings(state)).flatMap((c) => c.findingIds));
 
   const featureKeys = [
     ...new Set(

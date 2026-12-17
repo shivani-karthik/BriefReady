@@ -1,4 +1,4 @@
-// Builds the brief and checklist from findings (handbook page 6, B1). Pure: changes nothing.
+
 import type { Finding, OpenDecision } from "../contract";
 import { EDITED_LABEL } from "../copy";
 import { DECISIONS, type Topic } from "../slots";
@@ -9,6 +9,7 @@ export type BriefLine = {
   text: string;
   edited: boolean;
   originalText: string;
+  relabelled: boolean;
   findingIds: string[];
   quotes: { sourceId: string; quote: string }[];
 };
@@ -37,6 +38,7 @@ export function buildBrief(state: State, derived: Derived): Brief {
       key,
       text: edit ? edit.text : original,
       edited: Boolean(edit),
+      relabelled: related.some((x) => x.id in state.overrides),
       originalText: original,
       findingIds: related.map((f) => f.id),
       quotes: related.flatMap((f) => f.evidence.map(({ sourceId, quote }) => ({ sourceId, quote }))),
@@ -83,22 +85,25 @@ export function buildBrief(state: State, derived: Derived): Brief {
   sections.push({
     title: "Saved user notes",
     lines: notes.map((e, i) => ({
-      key: `note:${i}:${e.lineKey}`, text: e.text, edited: true, originalText: "", findingIds: e.findingIds, quotes: [],
+      key: `note:${i}:${e.lineKey}`, text: e.text, edited: true,relabelled: false, originalText: "", findingIds: e.findingIds, quotes: [],
     })),
   });
 
   return { sections: sections.filter((s) => s.lines.length > 0), checklist };
 }
 
+const RELABELLED = " [Qualifier changed by you]";
+
 // Edited lines carry the label and never the client's quote.
 function plain(l: BriefLine): string {
-  if (l.edited) return `${l.text} [${EDITED_LABEL}]`;
+  const mark = l.relabelled ? RELABELLED : "";
+  if (l.edited) return `${l.text} [${EDITED_LABEL}]${mark}`;
   const quotes = l.quotes.map((q) => `"${q.quote}"`).join(", ");
-  return quotes ? `${l.text} (client wrote: ${quotes})` : l.text;
+  return (quotes ? `${l.text} (client wrote: ${quotes})` : l.text) + mark;
 }
 
 export const briefToText = (brief: Brief) =>
   brief.sections.map((s) => [s.title, ...s.lines.map((l) => `- ${plain(l)}`)].join("\n")).join("\n\n");
 
 export const checklistToText = (brief: Brief) =>
-  brief.checklist.map((l) => `[ ] ${l.edited ? plain(l) : l.text}`).join("\n");
+  brief.checklist.map((l) => `[ ] ${l.edited ? plain(l) : l.text + (l.relabelled ? RELABELLED : "")}`).join("\n");
