@@ -12,11 +12,12 @@ export type State = {
   orphanedEdits: Edit[]; // shown as "Saved user notes"
   proposals: Proposal[];
   questionsSent: Question[];
+  overrides: Record<string, Finding["qualifier"]>;
 };
 
 export const initialState: State = {
   sources: [], mode: null, findings: [], hiddenIds: [], dismissedDecisionKeys: [],
-  rejected: [], edits: [], orphanedEdits: [], proposals: [], questionsSent: [],
+  rejected: [], edits: [], orphanedEdits: [], proposals: [], questionsSent: [],overrides: {},
 };
 
 export type Action =
@@ -26,12 +27,16 @@ export type Action =
   | { type: "editLine"; edit: Edit }
   | { type: "replyAnalysed"; source: Source; proposals: Proposal[]; questions: Question[]; rejected: AnalysisResult["rejected"] }
   | { type: "decide"; proposalId: string; accept: boolean; replaceIds: string[] }
+  | { type: "setQualifier"; id: string; qualifier: Finding["qualifier"] | null }
   | { type: "reset" };
 
 // Keeps the same question about two features separate, e.g. "features.behaviour:blog".
 export const decisionId = (key: string, entityKey?: string) => (entityKey ? `${key}:${entityKey}` : key);
 
-export const activeFindings = (state: State) => state.findings.filter((f) => !state.hiddenIds.includes(f.id));
+export const visibleFindings = (state: State) => state.findings.filter((f) => !state.hiddenIds.includes(f.id));
+
+export const activeFindings = (state: State) =>
+  visibleFindings(state).map((f) => (state.overrides[f.id] ? { ...f, qualifier: state.overrides[f.id] } : f));
 
 const toggle = (list: string[], item: string) =>
   list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
@@ -70,6 +75,13 @@ export function reducer(state: State, action: Action): State {
         edits: state.edits.filter((e) => !orphaned.includes(e)),
         orphanedEdits: [...state.orphanedEdits, ...orphaned],
       };
+    }
+    case "setQualifier": {
+      const overrides = { ...state.overrides };
+      const original = state.findings.find((f) => f.id === action.id)?.qualifier;
+      if (!action.qualifier || action.qualifier === original) delete overrides[action.id];
+      else overrides[action.id] = action.qualifier;
+      return { ...state, overrides };
     }
     case "reset":
       return initialState;

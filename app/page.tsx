@@ -8,7 +8,7 @@ import RejectedItems from "../components/RejectedItems";
 import BriefWorkspace from "../components/BriefWorkspace";
 import { analyse } from "../lib/api";
 import { LIMITS, type Source } from "../lib/contract";
-import { activeFindings, initialState, reducer } from "../lib/state";
+import { activeFindings, initialState,visibleFindings, reducer } from "../lib/state";
 import { deriveDecisions } from "../lib/analysis/deriveDecisions";
 import DecisionPanel from "../components/DecisionPanel";
 
@@ -24,7 +24,7 @@ export default function Home() {
 
   const tooLong = text.length > LIMITS.messageChars;
   const hasResult = state.sources.length > 0;
-  const conflicts = detectConflicts(activeFindings(state));
+  const conflicts = detectConflicts(visibleFindings(state));
   const conflictedIds = new Set(conflicts.flatMap((c) => c.findingIds));
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -214,6 +214,21 @@ export default function Home() {
                           <blockquote key={`${finding.id}-${index}`} className="br-quote">“{evidence.quote}”</blockquote>
                         ))}
                         {finding.notes.map((note, index) => <p key={index} className="br-finding-note">{note}</p>)}
+                        <label className="block text-sm">
+                          Qualifier{" "}
+                          <select value={finding.qualifier}
+                            onChange={(e) => dispatch({ type: "setQualifier", id: finding.id, qualifier: e.target.value as typeof finding.qualifier })}>
+                            {finding.qualifier === "unknown" && <option value="unknown">unknown</option>}
+                            {["requested", "optional", "conditional", "excluded"].map((q) => <option key={q} value={q}>{q}</option>)}
+                          </select>
+                        </label>
+                        {finding.id in state.overrides && (
+                          <p className="text-sm">
+                              Changed by you.{" "}
+                              <button type="button" className="br-button br-button-small"
+                                onClick={() => dispatch({ type: "setQualifier", id: finding.id, qualifier: null })}>Undo</button>
+                          </p>
+                        )}
                       </article>
                     );
                   })}
