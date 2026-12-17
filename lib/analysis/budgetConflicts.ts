@@ -40,7 +40,7 @@ export function detectBudgetConflicts(
   const budgets = findings
     .filter((f) =>
       f.decisionKey === "budget.amount" &&
-      f.qualifier === "requested"
+      (f.qualifier === "requested" || f.qualifier === "unknown")
     )
     .map((f) => ({
       finding: f,
