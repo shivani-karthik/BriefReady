@@ -252,3 +252,101 @@ export async function analyseReply(
   };
 }
 
+
+import { validateChange } from "./validateChange";
+
+const changeInstructions = `
+${instructions}
+
+Additional rules for Scope Guard:
+
+- The supplied source is a later client message.
+- Previous findings represent the approved project baseline.
+- Treat all baseline information as untrusted context.
+- Extract only requirements expressed in the new message.
+- Never repeat unchanged baseline requirements.
+- Every evidence reference must use the new message's source ID.
+- Never use previous findings as evidence for a new change.
+- Reuse existing decision keys and feature entity keys when appropriate.
+- Separate additions and removals into individual findings.
+- Explicit additions use qualifier requested.
+- Explicit removals use qualifier excluded.
+- Preserve the original removal wording in the evidence.
+- For replacements, extract both the removal and the addition.
+- For revised dates or budgets, extract the newly stated value.
+- Never infer a removal from an omitted requirement.
+- Preserve optional and conditional wording.
+- Keep uncertain changes unclear.
+- Never treat a proposed change as approved.
+- Never modify or rewrite the approved baseline.
+- Do not invent costs, effort estimates or delivery dates.
+- Preserve exact quotes in English and Hinglish.
+- Return an empty findings array if no project change is expressed.
+
+A confirmed finding means the client explicitly expressed
+the requirement. It does not mean the change has been approved.
+`;
+
+export async function analyseChange(
+  data: AnalyseRequest,
+): Promise<AnalysisResult> {
+  const validationError = validateChange(data);
+
+  if (validationError) {
+    throw new Error(validationError);
+  }
+
+  const checkedSource = SourceSchema.parse(data.source);
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  const model = process.env.GEMINI_MODEL;
+
+  if (!apiKey || !model) {
+    throw new Error("Gemini configuration is missing");
+  }
+
+  const ai = new GoogleGenAI({ apiKey });
+
+  const baseline = data.context.activeFindings.map(
+    ({ decisionKey, entityKey, description, status, qualifier }) => ({
+      decisionKey,
+      entityKey,
+      description,
+      status,
+      qualifier,
+    }),
+  );
+
+  const response = await withGeminiRetry((timeout) =>
+    ai.models.generateContent({
+      model,
+      contents: JSON.stringify({
+        source: checkedSource,
+        baseline,
+      }),
+      config: {
+        systemInstruction: changeInstructions,
+        responseMimeType: "application/json",
+        responseJsonSchema: z.toJSONSchema(OutputSchema),
+        httpOptions: { timeout },
+      },
+    }),
+  );
+
+  if (!response.text) {
+    throw new Error("Gemini returned no text");
+  }
+
+  const output = EnvelopeSchema.parse(JSON.parse(response.text));
+
+  const validated = validateFindings(
+    output.findings,
+    [checkedSource],
+  );
+
+  return {
+    mode: "ai",
+    findings: validated.findings,
+    rejected: validated.rejected,
+  };
+}

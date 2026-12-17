@@ -3,7 +3,8 @@
   LIMITS,
   type AnalyseResponse,
 } from "../../../lib/contract";
-import { analyseInitialRequest, analyseReply } from "../../../lib/analysis/gemini";
+import { analyseInitialRequest, analyseReply, analyseChange } from "../../../lib/analysis/gemini";
+import { validateChange } from "../../../lib/analysis/validateChange";
 import { validateReply } from "../../../lib/analysis/validateReply";
 
 export const runtime = "nodejs";
@@ -103,6 +104,21 @@ export async function POST(request: Request) {
         400,
       );
     }
+  } else if (data.source.kind === "change") {
+    const error = validateChange(data);
+
+    if (error) {
+      const oversized = error === "Project context is too large.";
+
+      return respond(
+        {
+          ok: false,
+          code: oversized ? "context_too_large" : "bad_input",
+          message: error,
+        },
+        oversized ? 413 : 400,
+      );
+    }
   } else if (data.source.kind === "reply") {
     const error = validateReply(data);
 
@@ -131,7 +147,9 @@ export async function POST(request: Request) {
 
   try {
     const result =
-      data.source.kind === "reply"
+      data.source.kind === "change"
+        ? await analyseChange(data)
+        : data.source.kind === "reply"
         ? await analyseReply(data)
         : await analyseInitialRequest(data.source);
 
@@ -186,4 +204,5 @@ export async function POST(request: Request) {
     );
   }
 }
+
 
