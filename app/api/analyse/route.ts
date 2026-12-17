@@ -1,9 +1,10 @@
-import {
+﻿import {
   AnalyseRequestSchema,
   LIMITS,
   type AnalyseResponse,
 } from "../../../lib/contract";
-import { analyseInitialRequest } from "../../../lib/analysis/gemini";
+import { analyseInitialRequest, analyseReply } from "../../../lib/analysis/gemini";
+import { validateReply } from "../../../lib/analysis/validateReply";
 
 export const runtime = "nodejs";
 
@@ -86,26 +87,54 @@ export async function POST(request: Request) {
 
   const data = parsed.data;
 
-  // Initial requests only until reply handling is implemented.
-  if (
-    data.source.kind !== "request" ||
-    data.context.sources.length > 0 ||
-    data.context.activeFindings.length > 0 ||
-    data.context.questions.length > 0 ||
-    data.answeredQuestionIds.length > 0
-  ) {
+  if (data.source.kind === "request") {
+    if (
+      data.context.sources.length > 0 ||
+      data.context.activeFindings.length > 0 ||
+      data.context.questions.length > 0 ||
+      data.answeredQuestionIds.length > 0
+    ) {
+      return respond(
+        {
+          ok: false,
+          code: "bad_input",
+          message: "Initial requests cannot include previous context.",
+        },
+        400,
+      );
+    }
+  } else if (data.source.kind === "reply") {
+    const error = validateReply(data);
+
+    if (error) {
+      const oversized = error === "Project context is too large.";
+
+      return respond(
+        {
+          ok: false,
+          code: oversized ? "context_too_large" : "bad_input",
+          message: error,
+        },
+        oversized ? 413 : 400,
+      );
+    }
+  } else {
     return respond(
       {
         ok: false,
         code: "bad_input",
-        message: "This endpoint currently accepts initial requests only.",
+        message: "Unsupported source type.",
       },
       400,
     );
   }
 
   try {
-    const result = await analyseInitialRequest(data.source);
+    const result =
+      data.source.kind === "reply"
+        ? await analyseReply(data)
+        : await analyseInitialRequest(data.source);
+
     return respond({ ok: true, result });
   } catch (error) {
     // Log only a numeric status, never the API key or client text.
