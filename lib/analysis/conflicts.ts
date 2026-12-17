@@ -1,3 +1,5 @@
+﻿import { detectOwnershipConflicts } from "./ownershipConflicts";
+import { detectBudgetConflicts } from "./budgetConflicts";
 import type { Finding } from "../contract";
 import { decisionId } from "../state";
 
@@ -37,7 +39,10 @@ export function detectConflicts(findings: readonly Finding[]): Conflict[] {
     groups.set(id, [...(groups.get(id) ?? []), finding]);
   }
 
-  const conflicts: Conflict[] = [];
+  const conflicts: Conflict[] = [
+    ...detectBudgetConflicts(findings),
+    ...detectOwnershipConflicts(findings),
+  ];
   for (const group of groups.values()) {
     const key = group[0].decisionKey;
     const requested = group.filter((f) => f.qualifier === "requested");
@@ -66,3 +71,6 @@ export function detectConflicts(findings: readonly Finding[]): Conflict[] {
   }
   return conflicts;
 }
+
+
+
