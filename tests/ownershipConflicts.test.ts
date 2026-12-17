@@ -108,3 +108,38 @@ describe("Content ownership conflicts", () => {
     ])).toHaveLength(0);
   });
 });
+
+describe("Unknown ownership qualifiers", () => {
+  it("detects conflicting unclear content providers", () => {
+    const first = provider("a", "Client provides text");
+    const second = provider("b", "Developer writes text");
+
+    first.status = second.status = "unclear";
+    first.qualifier = second.qualifier = "unknown";
+
+    expect(detectOwnershipConflicts([first, second]))
+      .toHaveLength(1);
+  });
+
+  it("detects conflicting unknown media providers", () => {
+    const first = provider("a", "Client supplies photos", true);
+    const second = provider("b", "Designer provides photos", true);
+
+    first.status = second.status = "unclear";
+    first.qualifier = second.qualifier = "unknown";
+
+    expect(detectOwnershipConflicts([first, second]))
+      .toHaveLength(1);
+  });
+
+  it("does not invent unknown ownership", () => {
+    const first = provider("a", "Someone provides text");
+    first.status = "unclear";
+    first.qualifier = "unknown";
+
+    expect(detectOwnershipConflicts([
+      first,
+      provider("b", "Developer writes text"),
+    ])).toHaveLength(0);
+  });
+});

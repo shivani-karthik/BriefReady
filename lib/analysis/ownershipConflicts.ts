@@ -50,8 +50,8 @@ export function detectOwnershipConflicts(
     const relevant = findings.filter(
       (f) =>
         f.decisionKey === key &&
-        f.qualifier === "requested" &&
-        f.status === "confirmed",
+        (f.qualifier === "unknown" ||
+          (f.qualifier === "requested" && f.status === "confirmed")),
     );
 
     const groups = new Map<string, Finding[]>();
@@ -85,3 +85,4 @@ export function detectOwnershipConflicts(
 
   return conflicts;
 }
+

@@ -92,3 +92,14 @@ describe("Budget conflict detection", () => {
     expect(detectBudgetConflicts([])).toHaveLength(0);
   });
 });
+
+it("detects conflicting budgets with unknown qualifiers", () => {
+  const first = budget("a", "INR 42000");
+  const second = budget("b", "INR 51000");
+
+  first.status = second.status = "unclear";
+  first.qualifier = second.qualifier = "unknown";
+
+  expect(detectBudgetConflicts([first, second]))
+    .toHaveLength(1);
+});
