@@ -156,6 +156,7 @@ export type Version = {
   createdAt: string;
   approval: Approval;
   findings: Finding[];
+  briefText: string;
   edits: Edit[];
   openDecisionIds: string[];
   overrides: Record<string, Finding["qualifier"]>;

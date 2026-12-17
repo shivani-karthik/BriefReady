@@ -1,8 +1,9 @@
 // One shared state for all panels (handbook page 4). Screens ask before discarding work.
-import type { AnalysisResult, Edit, Finding, Proposal, Question, Source } from "./contract";
+import type { AnalysisResult, Edit, Finding, Proposal, Question, Source,Version } from "./contract";
 
 export type State = {
   sources: Source[];
+  versions: Version[];
   mode: AnalysisResult["mode"] | null;
   findings: Finding[];
   hiddenIds: string[];
@@ -17,7 +18,7 @@ export type State = {
 
 export const initialState: State = {
   sources: [], mode: null, findings: [], hiddenIds: [], dismissedDecisionKeys: [],
-  rejected: [], edits: [], orphanedEdits: [], proposals: [], questionsSent: [],overrides: {},
+  rejected: [], edits: [], orphanedEdits: [], proposals: [], questionsSent: [],overrides: {},versions: [],
 };
 
 export type Action =
@@ -29,6 +30,7 @@ export type Action =
   | { type: "decide"; proposalId: string; accept: boolean; replaceIds: string[] }
   | { type: "setQualifier"; id: string; qualifier: Finding["qualifier"] | null }
   | { type: "restore"; state: State }
+  | { type: "approve"; version: Omit<Version, "number"> }
   | { type: "reset" };
 
 // Keeps the same question about two features separate, e.g. "features.behaviour:blog".
@@ -86,6 +88,8 @@ export function reducer(state: State, action: Action): State {
     }
     case "restore":
       return action.state;
+    case "approve":
+      return { ...state, versions: [...state.versions, { ...action.version, number: state.versions.length + 1 }] };
     case "reset":
       return initialState;
   }

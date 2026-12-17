@@ -84,9 +84,8 @@ export function buildBrief(state: State, derived: Derived): Brief {
   const notes = [...state.edits.filter((e) => !usedKeys.has(e.lineKey)), ...state.orphanedEdits];
   sections.push({
     title: "Saved user notes",
-    relabelled: false,
     lines: notes.map((e, i) => ({
-      key: `note:${i}:${e.lineKey}`, text: e.text, edited: true, originalText: "", findingIds: e.findingIds, quotes: [],
+      key: `note:${i}:${e.lineKey}`, text: e.text, edited: true,relabelled: false, originalText: "", findingIds: e.findingIds, quotes: [],
     })),
   });
 

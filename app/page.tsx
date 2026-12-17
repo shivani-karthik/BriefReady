@@ -11,6 +11,7 @@ import { LIMITS, type Source } from "../lib/contract";
 import { activeFindings, initialState,visibleFindings, reducer } from "../lib/state";
 import { deriveDecisions } from "../lib/analysis/deriveDecisions";
 import DecisionPanel from "../components/DecisionPanel";
+import ApprovalPanel from "../components/ApprovalPanel";
 
 const panel = "br-panel";
 const button =
@@ -255,6 +256,9 @@ export default function Home() {
                 questions={generateQuestions(deriveDecisions(state))}
                 analyse={analyse}
               />
+            </div>
+            <div className={panel}>
+              <ApprovalPanel key={state.sources[0].id} state={state} dispatch={dispatch} />
             </div>
           </fieldset>
         )}

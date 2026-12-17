@@ -20,6 +20,13 @@ const SavedSchema = z.object({
     id: z.string(), finding: FindingSchema, beforeIds: z.array(z.string()),
     type: z.enum(["fills_missing", "resolves_unclear", "adds", "conflicts"]), replaceIds: z.array(z.string()),
   })),
+  versions: z.array(z.object({
+    number: z.number(), createdAt: z.string(), briefText: z.string(),
+    approval: z.object({ approvedBy: z.string(), method: z.string(), approvedAt: z.string() }),
+    findings: z.array(FindingSchema), edits: z.array(edit), openDecisionIds: z.array(z.string()),
+    overrides: z.record(z.string(), z.enum(["requested", "excluded", "optional", "conditional", "unknown"])),
+    conflictChoices: z.array(z.any()),
+  })).default([]),
   questionsSent: z.array(QuestionSchema),
   overrides: z.record(z.string(), z.enum(["requested", "excluded", "optional", "conditional", "unknown"])),
 });
