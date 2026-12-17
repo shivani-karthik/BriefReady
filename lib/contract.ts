@@ -16,7 +16,7 @@ const topics = [...new Set(DECISIONS.map((d) => d.topic)), "other"] as (Topic | 
 
 export const SourceSchema = z.strictObject({
   id: z.string(),
-  kind: z.enum(["request", "reply"]),
+    kind: z.enum(["request", "reply", "change"]),
   text: z.string().max(LIMITS.messageChars).refine((t) => t.trim() !== "", "Text is empty"),
   speaker: z.string().optional(),
   timestamp: z.string().optional(),
@@ -127,4 +127,66 @@ export type Edit = {
   text: string;
   findingIds: string[];
   userEdited: true;
+};
+
+// Round 3 shared types.
+export type ReviewState = "pending" | "accepted" | "rejected";
+
+export type ReviewedProposal = Proposal & { review: ReviewState };
+
+// Open until the user picks a finding.
+export type ConflictChoice = {
+  id: string;
+  decisionKey: Finding["decisionKey"];
+  entityKey?: string;
+  findingIds: string[];
+  reason: string;
+  chosenId: string | null;
+};
+
+export type Approval = {
+  approvedBy: string; // reported by the user, not verified
+  method: string;
+  approvedAt: string;
+};
+
+// A read-only snapshot. findings already have overrides applied.
+export type Version = {
+  number: number;
+  createdAt: string;
+  approval: Approval;
+  findings: Finding[];
+  edits: Edit[];
+  openDecisionIds: string[];
+  overrides: Record<string, Finding["qualifier"]>;
+  conflictChoices: ConflictChoice[];
+};
+
+export type ChangeProposal = {
+  id: string;
+  baseline: number;
+  type: "addition" | "removal" | "change" | "clarification" | "unclear";
+  before: string[];
+  after: Finding | null;
+  evidence: Finding["evidence"];
+  reason: string;
+  review: ReviewState;
+};
+
+export type ProjectFile = {
+  schemaVersion: 1;
+  sources: Source[];
+  findings: Finding[];
+  hiddenIds: string[];
+  dismissedDecisionKeys: string[];
+  edits: Edit[];
+  orphanedEdits: Edit[];
+  proposals: ReviewedProposal[];
+  questionsSent: Question[];
+  conflictChoices: ConflictChoice[];
+  overrides: Record<string, Finding["qualifier"]>;
+  mode: "ai" | "rules-only" | null;
+  rejected: { reason: string }[];
+  versions: Version[];
+  changes: ChangeProposal[];
 };

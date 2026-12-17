@@ -2,7 +2,7 @@
 import ClarifyPanel from "../components/ClarifyPanel";
 import { generateQuestions } from "../lib/analysis/questions";
 import { detectConflicts } from "../lib/analysis/conflicts";
-
+import { usePersistence } from "../lib/persist";
 import { useReducer, useState, type FormEvent } from "react";
 import RejectedItems from "../components/RejectedItems";
 import BriefWorkspace from "../components/BriefWorkspace";
@@ -21,7 +21,7 @@ export default function Home() {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-
+  const storageWarning = usePersistence(state, dispatch, setText);
   const tooLong = text.length > LIMITS.messageChars;
   const hasResult = state.sources.length > 0;
   const conflicts = detectConflicts(visibleFindings(state));
@@ -169,7 +169,7 @@ export default function Home() {
         </div>
 
         <p role="status" aria-live="polite" className={message ? "br-message" : "br-empty-status"}>{message}</p>
-
+        {storageWarning && <p role="alert" className="br-message">{storageWarning}</p>}
         {hasResult && (
           <fieldset disabled={busy} className="br-results">
             <legend className="sr-only">Analysis results</legend>

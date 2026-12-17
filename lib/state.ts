@@ -28,6 +28,7 @@ export type Action =
   | { type: "replyAnalysed"; source: Source; proposals: Proposal[]; questions: Question[]; rejected: AnalysisResult["rejected"] }
   | { type: "decide"; proposalId: string; accept: boolean; replaceIds: string[] }
   | { type: "setQualifier"; id: string; qualifier: Finding["qualifier"] | null }
+  | { type: "restore"; state: State }
   | { type: "reset" };
 
 // Keeps the same question about two features separate, e.g. "features.behaviour:blog".
@@ -83,6 +84,8 @@ export function reducer(state: State, action: Action): State {
       else overrides[action.id] = action.qualifier;
       return { ...state, overrides };
     }
+    case "restore":
+      return action.state;
     case "reset":
       return initialState;
   }
