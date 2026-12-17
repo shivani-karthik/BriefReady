@@ -1,5 +1,5 @@
 // One shared state for all panels (handbook page 4). Screens ask before discarding work.
-import type { AnalysisResult, Edit,ConflictChoice, Finding, Proposal, Question, Source,Version } from "./contract";
+import type { AnalysisResult,ChangeProposal, Edit,ConflictChoice, Finding, Proposal, Question, Source,Version } from "./contract";
 
 export type State = {
   sources: Source[];
@@ -15,11 +15,12 @@ export type State = {
   questionsSent: Question[];
   overrides: Record<string, Finding["qualifier"]>;
   conflictChoices: ConflictChoice[];
+  changes: ChangeProposal[];
 };
 
 export const initialState: State = {
   sources: [], mode: null, findings: [], hiddenIds: [], dismissedDecisionKeys: [],
-  rejected: [], edits: [], conflictChoices: [], orphanedEdits: [], proposals: [], questionsSent: [], overrides: {}, versions: [],
+  rejected: [], edits: [],changes: [], conflictChoices: [], orphanedEdits: [], proposals: [], questionsSent: [], overrides: {}, versions: [],
 };
 
 export type Action =
@@ -34,6 +35,8 @@ export type Action =
   | { type: "approve"; version: Omit<Version, "number"> }
   | { type: "chooseConflict"; choice: ConflictChoice }
   | { type: "undoConflict"; id: string }
+  | { type: "changesAnalysed"; source: Source; changes: ChangeProposal[] }
+  | { type: "reviewChange"; id: string; accept: boolean }
   | { type: "reset" };
 
 // Keeps the same question about two features separate, e.g. "features.behaviour:blog".
@@ -107,6 +110,16 @@ export function reducer(state: State, action: Action): State {
         conflictChoices: state.conflictChoices.filter((x) => x.id !== c.id),
         hiddenIds: state.hiddenIds.filter((id) => id === c.chosenId || !c.findingIds.includes(id)),
       };
+    }
+    case "changesAnalysed":
+      return { ...state, sources: [...state.sources, action.source], changes: action.changes };
+    case "reviewChange": {
+      const change = state.changes.find((c) => c.id === action.id && c.review === "pending");
+      if (!change) return state;
+      const changes = state.changes.map((c) =>
+        c.id === change.id ? { ...c, review: action.accept ? ("accepted" as const) : ("rejected" as const) } : c);
+      if (!action.accept || !change.after) return { ...state, changes };
+      return { ...state, changes, findings: [...state.findings, change.after], hiddenIds: [...state.hiddenIds, ...change.before] };
     }
     case "reset":
       return initialState;

@@ -8,6 +8,7 @@ const KEY = "briefready:v1";
 const edit = z.object({ lineKey: z.string(), text: z.string(), findingIds: z.array(z.string()), userEdited: z.literal(true) });
 
 export const SavedSchema = z.object({
+  changes: z.array(z.any()).default([]),
   sources: z.array(SourceSchema).min(1),
   mode: z.enum(["ai", "rules-only"]).nullable(),
   findings: z.array(FindingSchema),

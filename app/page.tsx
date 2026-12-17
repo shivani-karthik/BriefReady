@@ -14,6 +14,7 @@ import DecisionPanel from "../components/DecisionPanel";
 import ApprovalPanel from "../components/ApprovalPanel";
 import ProjectFilePanel from "../components/ProjectFilePanel";
 import ConflictPanel from "../components/ConflictPanel";
+import ScopeGuardPanel from "../components/ScopeGuardPanel";
 
 const panel = "br-panel";
 const button =
@@ -263,6 +264,9 @@ export default function Home() {
             </div>
             <div className={panel}>
               <ApprovalPanel key={state.sources[0].id} state={state} dispatch={dispatch} />
+            </div>
+            <div className={panel}>
+              <ScopeGuardPanel key={state.sources[0].id} state={state} dispatch={dispatch} analyse={analyse} />
             </div>
           </fieldset>
         )}
