@@ -180,9 +180,10 @@ export async function POST(request: Request) {
         ok: false,
         code: "ai_failed",
         message:
-          "Analysis could not be completed. Please check the server configuration or try again.",
+          "We could not analyse your message right now. Please try again in a moment.",
       },
       502,
     );
   }
 }
+

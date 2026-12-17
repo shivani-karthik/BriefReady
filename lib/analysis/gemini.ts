@@ -1,3 +1,4 @@
+﻿import { withGeminiRetry } from "./retry";
 import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 import {
@@ -133,16 +134,16 @@ export async function analyseInitialRequest(
 
   const ai = new GoogleGenAI({ apiKey });
 
-  const response = await ai.models.generateContent({
+  const response = await withGeminiRetry((timeout) => ai.models.generateContent({
     model,
     contents: JSON.stringify({ source: checkedSource }),
     config: {
       systemInstruction: instructions,
       responseMimeType: "application/json",
       responseJsonSchema: z.toJSONSchema(OutputSchema),
-      httpOptions: { timeout: 45_000 },
+      httpOptions: { timeout },
     },
-  });
+  }));
 
   if (!response.text) {
     throw new Error("Gemini returned no text");
@@ -218,7 +219,7 @@ export async function analyseReply(
     (question) => data.answeredQuestionIds.includes(question.id),
   );
 
-  const response = await ai.models.generateContent({
+  const response = await withGeminiRetry((timeout) => ai.models.generateContent({
     model,
     contents: JSON.stringify({
       source: checkedSource,
@@ -229,9 +230,9 @@ export async function analyseReply(
       systemInstruction: replyInstructions,
       responseMimeType: "application/json",
       responseJsonSchema: z.toJSONSchema(OutputSchema),
-      httpOptions: { timeout: 45_000 },
+      httpOptions: { timeout },
     },
-  });
+  }));
 
   if (!response.text) {
     throw new Error("Gemini returned no text");
@@ -250,3 +251,4 @@ export async function analyseReply(
     rejected: validated.rejected,
   };
 }
+
