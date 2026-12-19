@@ -7,6 +7,7 @@ function identifyProvider(
   const text = description.toLowerCase();
 
   const client =
+    /^(?:we|i)(?:['\u2019]ll| will) (?:provide|supply|write|send)\b/.test(text) ||
     /\b(client|customer)\s+(?:will\s+|should\s+|to\s+)?(?:provide|provides|supply|supplies|write|writes|send|sends|arrange|arranges)\b/.test(text) ||
     /\b(?:provided|supplied|written|sent)\s+by\s+(?:the\s+)?client\b/.test(text);
 

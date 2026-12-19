@@ -28,6 +28,16 @@ BriefReady helps freelancers and small teams turn informal client messages into 
 - Explain why unsupported findings were rejected.
 - Support desktop and mobile screens.
 
+## Round 3 improvements
+
+- Review client replies and accept or reject proposed updates.
+- Resolve conflicting requirements by choosing between statements.
+- Correct requirement qualifiers and undo corrections.
+- Save approved versions and compare later client messages using Scope Guard.
+- Review additions and removals before updating the brief.
+- Save, rename, reopen and delete projects in the browser.
+- Download and reopen JSON project files.
+
 ## How it works
 
 1. Paste a client request and select **Create draft**.
@@ -120,7 +130,20 @@ npm run build
 
 The browser tests use simulated analysis responses to check the interface, editing, copying and clipboard fallback. Live model behaviour was evaluated separately.
 
-## Evaluation and results
+## Round 3 workflow
+
+After reviewing a draft, paste a client reply and review its proposed
+updates. Approve a version before comparing later messages. Review each
+scope change and save a new version when ready.
+
+Use My projects to save work in the current browser profile.
+Saved projects remain available between sessions. Download a project
+file to keep a separate backup or move it to another device.
+
+No login is required. Anyone using the same browser profile may access
+its saved projects.
+
+## Round 2 evaluation and results
 
 We prepared 30 distinct synthetic project requests covering six categories.
 
@@ -190,7 +213,9 @@ evals/results/       Saved evaluation results
 - The Gemini API key is kept on the server.
 - Requests are sent to Google Gemini for analysis. Users should remove confidential information before submitting.
 - No account or application database is required.
-- Unsaved work is lost when the page is refreshed.
+- The current draft survives a refresh in the same tab. Save a named project before closing the tab.
+- Clearing browser data removes locally saved projects.
+- Client replies and later messages are also sent to Gemini for analysis.
 - Model responses may vary between runs.
 - Conflict detection can miss disagreements.
 - Users should review the generated brief before sharing it with a client.

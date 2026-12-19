@@ -97,6 +97,13 @@ describe("Content ownership conflicts", () => {
     ])).toHaveLength(0);
   });
 
+  it("flags competing first-person and builder responsibilities", () => {
+    expect(detectOwnershipConflicts([
+      provider("a", "We will supply the copy"),
+      provider("b", "Developer writes the copy"),
+    ])).toHaveLength(1);
+  });
+
   it("handles empty findings", () => {
     expect(detectOwnershipConflicts([])).toHaveLength(0);
   });

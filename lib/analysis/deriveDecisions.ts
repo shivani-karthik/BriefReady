@@ -72,6 +72,33 @@ export function deriveDecisions(state: State): OpenDecision[] {
         );
       }
 
+      if (definition.key === "budget.currency" && !related.length) {
+        const amounts = findings.filter(
+          f => f.decisionKey === "budget.amount" &&
+          f.qualifier !== "excluded"
+        );
+
+        if (amounts.length && amounts.every(f =>
+          settled(f) && !conflicted.has(f.id) &&
+          f.evidence.some(e => /\u20b9\s*\d/.test(e.quote)) &&
+          !f.evidence.some(e =>
+            /[$\u20ac\u00a3]|\b(?:USD|EUR|GBP|AED|SAR)\b/i.test(e.quote)
+          )
+        )) continue;
+      }
+
+      if (definition.key === "pages.list" &&
+          related.length === 1 &&
+          settled(related[0]) &&
+          related[0].qualifier === "requested" &&
+          related[0].evidence.some(e => /\bpage\b/i.test(e.quote)) &&
+          !related[0].evidence.some(e =>
+            /\b(?:only|just|single|one|1|pages|and|aur)\b|[,;&]/i.test(e.quote)
+          )) {
+        add(definition, []);
+        continue;
+      }
+
       add(definition, related);
       continue;
     }

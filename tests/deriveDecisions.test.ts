@@ -42,6 +42,41 @@ function state(findings: Finding[]): State {
 }
 
 describe("deriveDecisions", () => {
+  function quoted(key: DecisionKey, quote: string) {
+    return finding(key, {
+      evidenceRefs: [{ sourceId: "s1", quote }],
+      evidence: [{ sourceId: "s1", quote, start: 0, end: quote.length }],
+    });
+  }
+
+  it("keeps page scope open for an individual page request", () => {
+    const result = deriveDecisions(state([
+      quoted("pages.list", "Add a services page"),
+    ]));
+    expect(result.some(d => d.key === "pages.list")).toBe(true);
+  });
+
+  it("respects an explicit single page scope", () => {
+    const result = deriveDecisions(state([
+      quoted("pages.list", "A single page website"),
+    ]));
+    expect(result.some(d => d.key === "pages.list")).toBe(false);
+  });
+
+  it("recognises an explicit rupee symbol", () => {
+    const result = deriveDecisions(state([
+      quoted("budget.amount", "Budget is \u20b918000"),
+    ]));
+    expect(result.some(d => d.key === "budget.currency")).toBe(false);
+  });
+
+  it("keeps currency open for a bare amount", () => {
+    const result = deriveDecisions(state([
+      quoted("budget.amount", "Budget is 18000"),
+    ]));
+    expect(result.some(d => d.key === "budget.currency")).toBe(true);
+  });
+
   it("shows no decisions before a request is analysed", () => {
     expect(deriveDecisions(initialState)).toEqual([]);
   });
