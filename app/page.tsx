@@ -13,6 +13,7 @@ import { deriveDecisions } from "../lib/analysis/deriveDecisions";
 import DecisionPanel from "../components/DecisionPanel";
 import ApprovalPanel from "../components/ApprovalPanel";
 import ProjectFilePanel from "../components/ProjectFilePanel";
+import ProjectHistory from "../components/ProjectHistory";
 import ConflictPanel from "../components/ConflictPanel";
 import ScopeGuardPanel from "../components/ScopeGuardPanel";
 
@@ -24,6 +25,7 @@ export default function Home() {
   const [state, dispatch] = useReducer(reducer, initialState);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  const [historyKey, setHistoryKey] = useState(0);
   const [message, setMessage] = useState("");
   const storageWarning = usePersistence(state, dispatch, setText);
   const tooLong = text.length > LIMITS.messageChars;
@@ -293,9 +295,29 @@ export default function Home() {
             </div>
           </fieldset>
         )}
-        <ProjectFilePanel state={state} dispatch={dispatch} onImport={setText} />
+        <ProjectHistory
+          key={historyKey}
+          state={state}
+          dispatch={dispatch}
+          onOpen={(value) => {
+            setText(value);
+            setMessage("");
+          }}
+          busy={busy}
+        />
+        <ProjectFilePanel
+          state={state}
+          dispatch={dispatch}
+          onImport={(value) => {
+            setHistoryKey((key) => key + 1);
+            setText(value);
+            setMessage("");
+          }}
+        />
         <footer className="br-footer"><span>BriefReady</span><p>Check the brief with your client before work begins.</p></footer>
       </div>
     </main>
   );
 }
+
+
