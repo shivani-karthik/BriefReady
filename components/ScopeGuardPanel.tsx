@@ -38,7 +38,6 @@ export default function ScopeGuardPanel({ state, dispatch, analyse }: Props) {
 
   return (
     <section>
-      <p className="br-panel-kicker">Scope Guard</p>
       {!baseline ? <p>Save an approved version first, then compare later messages with it.</p> : (
         <>
           <label className="block">Compare with{" "}

@@ -179,3 +179,24 @@ button, a, textarea, summary { -webkit-tap-highlight-color: transparent; }
 .br-badge-confirmed { background: #e9edfc; color: #324996; border-color: #cfd8f7; }
 .br-badge-unclear { background: #fff4de; color: #73521a; border-color: #ead5a8; }
 .br-message { background: #f2f5ff; border-color: #dce3fa; }
+
+body, button, input, select, textarea {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+.br-results input[type="text"], .br-results input:not([type]), .br-results input[type="date"],
+.br-results textarea, .br-results select {
+  width: 100%; max-width: 40rem; box-sizing: border-box; padding: 0.5rem 0.65rem;
+  border: 1px solid #b9b9b9; border-radius: 8px; background: #fff; font: inherit; color: inherit;
+}
+.br-results select { width: auto; }
+.br-results textarea { display: block; margin-top: 0.25rem; }
+.br-results input:focus, .br-results textarea:focus, .br-results select:focus {
+  outline: 2px solid #3b5bdb; outline-offset: 1px;
+}
+.br-results button, .br-results summary, .br-results select, .br-results label { cursor: pointer; }
+.br-results button:disabled { cursor: not-allowed; }
+.br-results details > summary { margin-bottom: 0.75rem; }
+.br-results section label, .br-results section fieldset { display: block; margin-top: 0.75rem; }
+.br-results section button { margin: 0.5rem 0.4rem 0 0; }
+.br-results pre { background: #f6f6f6; border-radius: 8px; padding: 0.75rem; overflow-x: auto; }

@@ -65,7 +65,6 @@ export default function ClarifyPanel({ state, dispatch, questions, analyse }: Pr
 
   return (
     <section className="space-y-4">
-      <h2 className="text-2xl font-semibold">Client reply</h2>
 
       <fieldset>
         <legend className="font-semibold">Which questions does it answer?</legend>

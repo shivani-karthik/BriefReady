@@ -1,4 +1,4 @@
-// STUBBED test: the analysis response is faked, so this checks the screens, not the real AI.
+﻿// STUBBED test: the analysis response is faked, so this checks the screens, not the real AI.
 import { expect, test, type Page } from "@playwright/test";
 
 const REQUEST = "Hi, I need a modern website for my bakery quickly. It should have online ordering.";
@@ -48,7 +48,7 @@ test("paste, review, edit and copy", async ({ page, context }) => {
 
   await page.getByRole("button", { name: "Edit: Online ordering" }).first().click();
   await page.getByLabel("Edit line").fill("Online ordering with card payment");
-  await page.getByRole("button", { name: "Save" }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText(LABEL).first()).toBeVisible();
 
   await page.getByRole("button", { name: "Copy brief" }).click();

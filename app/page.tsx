@@ -31,6 +31,16 @@ export default function Home() {
   const conflicts = detectConflicts(visibleFindings(state));
   const conflictedIds = new Set(conflicts.flatMap((c) => c.findingIds));
 
+  const approved = state.versions.length > 0;
+  const stage = !hasResult ? 1 : state.changes.length ? 4 : approved ? 3 : 2;
+  const nextStep = [
+    "",
+    "Paste your client's message and click Create draft.",
+    "Check each item against the client's words and fix anything wrong. Then copy the questions to send to your client.",
+    "Version saved. When the client sends a later message, paste it under Later changes.",
+    "Review each proposed change below. Accept or reject it, then save a new version.",
+  ][stage];
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -111,11 +121,13 @@ export default function Home() {
         </div>
 
         <ol className="br-steps" aria-label="How BriefReady works">
-          <li><span>01</span> Paste a request</li>
-          <li><span>02</span> Review the details</li>
-          <li><span>03</span> Edit your brief</li>
-          <li><span>04</span> Ask your client</li>
+          {["Paste a request", "Review and edit", "Approve a version", "Later changes"].map((label, i) => (
+            <li key={label} aria-current={stage === i + 1 ? "step" : undefined} style={{ fontWeight: stage === i + 1 ? 600 : 400 }}>
+              <span>0{i + 1}</span> {label}
+            </li>
+          ))}
         </ol>
+        <p className="br-message"><strong>Next:</strong> {nextStep}</p>
 
         <div className="br-input-grid">
           <form onSubmit={submit} className={`${panel} br-request-panel`} aria-busy={busy}>
@@ -174,7 +186,7 @@ export default function Home() {
 
         <p role="status" aria-live="polite" className={message ? "br-message" : "br-empty-status"}>{message}</p>
         {storageWarning && <p role="alert" className="br-message">{storageWarning}</p>}
-        <ProjectFilePanel state={state} dispatch={dispatch} onImport={setText} />
+        
         {hasResult && (
           <fieldset disabled={busy} className="br-results">
             <legend className="sr-only">Analysis results</legend>
@@ -219,14 +231,18 @@ export default function Home() {
                           <blockquote key={`${finding.id}-${index}`} className="br-quote">“{evidence.quote}”</blockquote>
                         ))}
                         {finding.notes.map((note, index) => <p key={index} className="br-finding-note">{note}</p>)}
-                        <label className="block text-sm">
-                          Qualifier{" "}
-                          <select value={finding.qualifier}
+                        <label className="mt-2 block text-sm">
+                          Misread? What the client said:{" "}
+                          <select className="ml-1 rounded border border-neutral-400 px-2 py-1" value={finding.qualifier}
                             onChange={(e) => dispatch({ type: "setQualifier", id: finding.id, qualifier: e.target.value as typeof finding.qualifier })}>
-                            {finding.qualifier === "unknown" && <option value="unknown">unknown</option>}
-                            {["requested", "optional", "conditional", "excluded"].map((q) => <option key={q} value={q}>{q}</option>)}
+                            {finding.qualifier === "unknown" && <option value="unknown">Not sure</option>}
+                            <option value="requested">They want this</option>
+                            <option value="optional">Maybe, or later</option>
+                            <option value="conditional">Only if something happens</option>
+                            <option value="excluded">They don't want this</option>
                           </select>
                         </label>
+                        <p className="text-sm">Only items they want go on the checklist.</p>
                         {finding.id in state.overrides && (
                           <p className="text-sm">
                               Changed by you.{" "}
@@ -253,7 +269,8 @@ export default function Home() {
               <p className="br-panel-kicker"><span className="br-step-number">04</span> Questions for the client</p>
               <DecisionPanel key={state.sources[0].id} decisions={deriveDecisions(state)} />
             </div>
-            <div className={panel}>
+            <details className={panel}>
+              <summary className="br-section-title">Client replied? Paste the reply here</summary>
               <ClarifyPanel
                 key={state.sources[0].id}
                 state={state}
@@ -261,15 +278,22 @@ export default function Home() {
                 questions={generateQuestions(deriveDecisions(state))}
                 analyse={analyse}
               />
-            </div>
-            <div className={panel}>
+            </details>
+            <details className={panel}>
+              <summary className="br-section-title">Approve this version</summary>
               <ApprovalPanel key={state.sources[0].id} state={state} dispatch={dispatch} />
-            </div>
+            </details>
             <div className={panel}>
-              <ScopeGuardPanel key={state.sources[0].id} state={state} dispatch={dispatch} analyse={analyse} />
+              <h2 className="br-section-title">Later changes</h2>
+              {approved ? (
+                <ScopeGuardPanel key={state.sources[0].id} state={state} dispatch={dispatch} analyse={analyse} />
+              ) : (
+                <p>Save an approved version above first. Then you can compare later client messages with it.</p>
+              )}
             </div>
           </fieldset>
         )}
+        <ProjectFilePanel state={state} dispatch={dispatch} onImport={setText} />
         <footer className="br-footer"><span>BriefReady</span><p>Check the brief with your client before work begins.</p></footer>
       </div>
     </main>
